@@ -1,6 +1,16 @@
 This page describes how to work with the source code of *Remote Support Tool* and how to build the application for yourself.
 
 
+Development Scripts
+===================
+
+The root folder of the repository contains scripts for some administrative tasks.
+
+-  `start.sh` / `start.bat` starts the application from source code. Use these scripts to test your modifications to the source code. These scripts require a correctly configured runtime environment (see below).
+
+-  `build.sh` / `build.bat` creates executable binaries for the application. Use these scripts to build your own binaries with your customizations / modifications. These scripts require a correctly configured runtime and build environment (see below).
+
+
 Runtime Environment
 ===================
 
