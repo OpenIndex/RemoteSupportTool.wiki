@@ -18,11 +18,30 @@ The runtime environment allows you to start the application (and test your chang
 
 -  In order to compile some of the required Python modules, you need to install a **Visual C++ Compiler**. If you don't have Visual Studio installed, you can use the free Microsoft Visual C++ Compiler for Python 2.7 from [microsoft.com](http://aka.ms/vcpython27).
 
-- Open the command line (`cmd.exe`) and execute the following commands to install the required Python modules:
+-  Open the command line (`cmd.exe`) and execute the following commands to install the required Python modules:
   ```
 cd C:\Python27\Scripts
 pip.exe install paramiko pillow psutil==2.2.1
   ```
+
+
+Setup a runtime environment for Mac OS X
+----------------------------------------
+
+The runtime environment allows you to start the application (and test your changes to the source code) with the provided `start.sh` file. Beforehand you will have to install some components:
+
+-  Download and install the Command line tools for Xcode for your OS X version from [developer.apple.com](http://developer.apple.com/downloads/) (free registration required).
+
+-  Open a terminal and enter the following commands in order to install pip:
+   ```
+curl -o get-pip.py https://bootstrap.pypa.io/get-pip.py
+sudo python get-pip.py
+   ```
+
+-  Open a terminal and enter the following commands in order to install the required Python modules:
+   ```
+sudo pip install paramiko numpy pillow psutil==2.2.1
+   ```
 
 
 Build Environment
@@ -34,9 +53,19 @@ In order to build executable binaries for *Remote Support Tool*, you will have t
 Setup a build environment for Windows
 -------------------------------------
 
-The build environment allows you to build executable binaries with the provided `build.bat` file. After the runtime environment was installed open the command line (`cmd.exe`) and execute the following commands in order to install PyInstaller.
+The build environment allows you to build executable binaries with the provided `build.bat` file. After the runtime environment was installed, open the command line (`cmd.exe`) and execute the following commands in order to install PyInstaller.
 
 ```
 cd C:\Python27\Scripts
 pip.exe install pyinstaller
+```
+
+
+Setup a build environment for Mac OS X
+--------------------------------------
+
+The build environment allows you to build executable binaries with the provided `build.sh` file. After the runtime environment was installed, open the terminal and execute the following command in order to install PyInstaller.
+
+```
+sudo pip install pyinstaller
 ```
