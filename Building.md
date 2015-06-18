@@ -83,7 +83,7 @@ The runtime environment allows you to start the application (and test your chang
 
 > **Notice:**
 >
-> Most Linux distributions should provide prebuild packages to setup a runtime environment for *Remote Support Tool*. In this documentation we're referring to a Debian system. Other distributions may have slightly different commands / package names.
+> Most Linux distributions should provide prebuild packages to setup a runtime environment. In this documentation we're referring to a Debian system. Other distributions may have slightly different commands / package names.
 
 
 Build Environment
@@ -140,4 +140,4 @@ The build environment allows you to build executable binaries with the provided 
 
 > **Notice:**
 >
-> Most Linux distributions should provide prebuild packages to setup a runtime environment for *Remote Support Tool*. In this documentation we're referring to a Debian system. Other distributions may have slightly different commands / package names.
+> Most Linux distributions should provide prebuild packages to setup a runtime environment. In this documentation we're referring to a Debian system. Other distributions may have slightly different commands / package names.
