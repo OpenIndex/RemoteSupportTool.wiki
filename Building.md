@@ -8,7 +8,7 @@ The root folder of the repository contains scripts for some administrative tasks
 
 -  `start.sh` / `start.bat` starts the application from source code. Use these scripts to test your modifications to the source code. These scripts require a correctly configured runtime environment (see below).
 
--  `build.sh` / `build.bat` creates executable binaries for the end user / customer. Use these scripts to build your own binaries with your customizations / modifications. These scripts require a correctly configured runtime and build environment (see below).
+-  `build.sh` / `build.bat` creates executable binaries for the end user / customer. Use these scripts to build your own binaries with your customizations / modifications. The created executable files are stored in the newly created `target` folder. These scripts require a correctly configured runtime and build environment (see below).
 
 
 Runtime Environment
