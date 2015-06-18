@@ -30,3 +30,39 @@ There is no need to change the global configuration file ([`src/resources/config
 2.  Copy your configuration file with the name `config.ini` into the `misc` folder and build your executable binary via `build.sh`. In this case the configuration file is embedded into the executable file.
 
 
+Configuration values
+--------------------
+
+| Section  | Key                       | Description |
+| -------- | ------------------------- | ----------- |
+| about    | company-name              | |
+| about    | company-website           | |
+| about    | authors                   | |
+| gui      | color-background          | |
+| gui      | color-border              | |
+| gui      | color-status              | |
+| gui      | font-family               | |
+| gui      | font-size-title           | |
+| gui      | font-size-subtitle        | |
+| gui      | font-size-small           | |
+| gui      | font-size-base            | |
+| gui      | font-size-dialog          | |
+| gui      | font-size-button          | |
+| gui      | application-window-width  | |
+| gui      | application-window-height | |
+| gui      | about-window-width        | |
+| gui      | about-window-height       | |
+| gui      | settings-window-width     | |
+| gui      | settings-window-height    | |
+| settings | localhost                 | |
+| settings | timeout                   | |
+| settings | host                      | |
+| settings | port                      | |
+| settings | ssh-enabled               | |
+| settings | ssh-port                  | |
+| settings | ssh-user                  | |
+| settings | ssh-password              | |
+| settings | ssh-keyfile               | |
+| settings | ssh-provided-key-password | |
+| settings | vnc-application           | |
+| settings | vnc-parameters            | |
