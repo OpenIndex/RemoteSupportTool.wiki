@@ -10,7 +10,7 @@ In order to work with the source code of *Remote Support Tool*, you will have to
 Setup a runtime environment for Windows
 ---------------------------------------
 
-The runtime environment allows you to start the application (and test your changes to the source code) with the provided `start.bat` file. Beforehand you will have to install some components:
+The runtime environment allows you to start the application (and test your changes to the source code) with the provided `start.bat` file. Beforehand you will have to install some components.
 
 -  Download and install the latest Windows package for **Python 2.7** from [python.org](https://www.python.org/downloads/windows/). It is assumed, that Python is installed at `C:\Python27`.
 
@@ -19,29 +19,57 @@ The runtime environment allows you to start the application (and test your chang
 -  In order to compile some of the required Python modules, you need to install a **Visual C++ Compiler**. If you don't have Visual Studio installed, you can use the free Microsoft Visual C++ Compiler for Python 2.7 from [microsoft.com](http://aka.ms/vcpython27).
 
 -  Open the command line (`cmd.exe`) and execute the following commands to install the **required Python modules**:
-  ```
-cd C:\Python27\Scripts
-pip.exe install paramiko pillow psutil==2.2.1
-  ```
+   ```
+   cd C:\Python27\Scripts
+   pip.exe install paramiko pillow psutil==2.2.1
+   ```
 
 
 Setup a runtime environment for Mac OS X
 ----------------------------------------
 
-The runtime environment allows you to start the application (and test your changes to the source code) with the provided `start.sh` file. Beforehand you will have to install some components:
+The runtime environment allows you to start the application (and test your changes to the source code) with the provided `start.sh` file. Beforehand you will have to install some components.
 
 -  Download and install the **Command line tools for Xcode** for your OS X version from [developer.apple.com](http://developer.apple.com/downloads/) (free registration required).
 
 -  Open a terminal and enter the following commands in order to install **pip**:
    ```
-curl -o get-pip.py https://bootstrap.pypa.io/get-pip.py
-sudo python get-pip.py
+   curl -o get-pip.py https://bootstrap.pypa.io/get-pip.py
+   sudo python get-pip.py
    ```
 
 -  Open a terminal and enter the following commands in order to install the **required Python modules**:
    ```
-sudo pip install paramiko numpy pillow psutil==2.2.1
+   sudo pip install paramiko numpy pillow psutil==2.2.1
    ```
+
+
+Setup a runtime environment for Linux
+-------------------------------------
+
+The runtime environment allows you to start the application (and test your changes to the source code) with the provided `start.sh` file. Beforehand you will have to install some components.
+
+**Notice:** Most Linux distributions should provide prebuild packages to setup a runtime environment for *Remote Support Tool*. In this documentation we're referring to a Debian system. Other distributions may have slightly different commands / package names.
+
+-  Install **Python** and the **required modules** via
+   ```
+   sudo apt-get install python2.7 python-tk python-psutil python-imaging python-pil.imagetk
+   ```
+
+-  Install **Paramiko**
+
+   1.  via package system
+       ```
+       sudo apt-get install python-paramiko
+       ```
+
+   2.  or via **pip**
+       ```
+       sudo apt-get install python-pip python2.7-dev
+       sudo pip install paramiko
+       ```
+
+   Installing **Paramiko** via **pip** is recommended. This makes sure, that always the latest version of **Paramiko** / **PyCrypto** is used.
 
 
 Build Environment
