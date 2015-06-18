@@ -16,7 +16,7 @@ The file [`src/resources/config_global.ini`](https://github.com/OpenIndex/Remote
 Configuration syntax
 --------------------
 
-The configuration file uses [INI file syntax](https://en.wikipedia.org/wiki/INI_file) and contains the three main sections `[about]`, `[gui]` and `[settings]`. 
+The configuration file uses [INI file syntax](https://docs.python.org/2/library/configparser.html) and contains the three main sections `[about]`, `[gui]` and `[settings]`. 
 
 For each main section there are subsections for each supported operating system - e.g. `[about-windows]`, `[gui-windows]` and `[settings-windows]`. If the application is running on Windows, the configuration values from the `[*-windows]` subsections are preferred. If a certain configuration in a `[*-windows]` subsection is not available, the application uses the configuration value from the corresponding main section.
 
