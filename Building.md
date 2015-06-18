@@ -49,8 +49,6 @@ Setup a runtime environment for Linux
 
 The runtime environment allows you to start the application (and test your changes to the source code) with the provided `start.sh` file. Beforehand you will have to install some components.
 
-**Notice:** Most Linux distributions should provide prebuild packages to setup a runtime environment for *Remote Support Tool*. In this documentation we're referring to a Debian system. Other distributions may have slightly different commands / package names.
-
 -  Install **Python** and the **required modules** via
    ```
    sudo apt-get install python2.7 python-tk python-psutil python-imaging python-pil.imagetk
@@ -69,7 +67,13 @@ The runtime environment allows you to start the application (and test your chang
        sudo pip install paramiko
        ```
 
-   Installing **Paramiko** via **pip** is recommended. This makes sure, that always the latest version of **Paramiko** / **PyCrypto** is used.
+> **Notice:**
+>
+> Installing **Paramiko** via **pip** is recommended. This makes sure, that the latest version of **Paramiko** / **PyCrypto** is used.
+
+> **Notice:**
+>
+> Most Linux distributions should provide prebuild packages to setup a runtime environment for *Remote Support Tool*. In this documentation we're referring to a Debian system. Other distributions may have slightly different commands / package names.
 
 
 Build Environment
@@ -97,3 +101,33 @@ The build environment allows you to build executable binaries with the provided 
 ```
 sudo pip install pyinstaller
 ```
+
+
+Setup a build environment for Linux
+-----------------------------------
+
+The build environment allows you to build executable binaries with the provided `build.sh` file. After the runtime environment was installed, you need to install **PyInstaller** with one of these methods:
+
+-  Install **PyInstaller** via **pip** with the following commands:
+   ```
+   sudo apt-get install python-pip python2.7-dev
+   sudo pip install pyinstaller
+   ```
+
+-  Install the latest development build of **PyInstaller** with the following commands:
+   ```
+   sudo apt-get install git
+   mkdir pyinstaller-dev
+   cd pyinstaller-dev
+   git clone https://github.com/pyinstaller/pyinstaller.git .
+   python setup.py build
+   sudo python setup.py install
+   ```
+
+> **Notice:**
+>
+> **PyInstaller** 2.1, which is currently installed through **pip**, seems to have a bug on linux systems. As long as no newer version is available via **pip** you should consider to install the latest development build.
+
+> **Notice:**
+>
+> Most Linux distributions should provide prebuild packages to setup a runtime environment for *Remote Support Tool*. In this documentation we're referring to a Debian system. Other distributions may have slightly different commands / package names.
