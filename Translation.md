@@ -4,7 +4,7 @@ This page describes how internationalization is realized and how to localize the
 Translation scripts
 ===================
 
-Internationalization is realized with Python's [gettext module](https://docs.python.org/2/library/gettext.html). The repository contains the following scripts to work with translations:
+Internationalization is realized with Python's [gettext module](https://docs.python.org/2/library/gettext.html). The repository contains the following scripts, that may be helpful when you make changes to the translation strings in source code:
 
 -  `i18n-extract.sh` extracts all translatable string from the source code into a translation template at `misc/Remote-Support-Tool.pot`
 
