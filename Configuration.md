@@ -35,34 +35,34 @@ Configuration values
 
 | Section  | Key                       | Description |
 | -------- | ------------------------- | ----------- |
-| about    | company-name              | |
-| about    | company-website           | |
-| about    | authors                   | |
-| gui      | color-background          | |
-| gui      | color-border              | |
-| gui      | color-status              | |
-| gui      | font-family               | |
-| gui      | font-size-title           | |
-| gui      | font-size-subtitle        | |
-| gui      | font-size-small           | |
-| gui      | font-size-base            | |
-| gui      | font-size-dialog          | |
-| gui      | font-size-button          | |
-| gui      | application-window-width  | |
-| gui      | application-window-height | |
-| gui      | about-window-width        | |
-| gui      | about-window-height       | |
-| gui      | settings-window-width     | |
-| gui      | settings-window-height    | |
-| settings | localhost                 | |
-| settings | timeout                   | |
-| settings | host                      | |
-| settings | port                      | |
-| settings | ssh-enabled               | |
-| settings | ssh-port                  | |
-| settings | ssh-user                  | |
-| settings | ssh-password              | |
-| settings | ssh-keyfile               | |
-| settings | ssh-provided-key-password | |
-| settings | vnc-application           | |
-| settings | vnc-parameters            | |
+| about    | company-name              | company name, shown in the about dialog |
+| about    | company-website           | company website, shown in the about dialog |
+| about    | authors                   | additional authors, shown in the about dialog |
+| gui      | color-background          | background color of dialogs and components |
+| gui      | color-border              | border color of dialogs and components |
+| gui      | color-status              | background color of the status bar |
+| gui      | font-family               | font of dialogs and components |
+| gui      | font-size-title           | font size for titles |
+| gui      | font-size-subtitle        | font size for subtitles |
+| gui      | font-size-small           | font size for small text |
+| gui      | font-size-base            | font size for normal text |
+| gui      | font-size-dialog          | font size in message dialogs |
+| gui      | font-size-button          | font size of buttons |
+| gui      | application-window-width  | initial width of the application window (in px) |
+| gui      | application-window-height | initial height of the application window (in px) |
+| gui      | about-window-width        | initial width of the about window (in px) |
+| gui      | about-window-height       | initial height of the about window (in px) |
+| gui      | settings-window-width     | initial width of the settings window (in px) |
+| gui      | settings-window-height    | initial height of the settings window (in px) |
+| settings | localhost                 | IP / hostname of localhost, where local ports are bound to |
+| settings | timeout                   | timeout for network connections |
+| settings | host                      | IP / hostname of the listening VNC client |
+| settings | port                      | port nr of the listening VNC client |
+| settings | ssh-enabled               | SSH encryption is enabled |
+| settings | ssh-port                  | port nr of the SSH server |
+| settings | ssh-user                  | username to connect with the SSH server |
+| settings | ssh-password              | password to connect with the SSH server or to encrypt the keyfile |
+| settings | ssh-keyfile               | path to SSH key file for key based authentication |
+| settings | ssh-provided-key-password | password to encrypt an embedded keyfile |
+| settings | vnc-application           | path to VNC server application |
+| settings | vnc-parameters            | parameters for the VNC server application |
