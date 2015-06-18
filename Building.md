@@ -1,4 +1,4 @@
-This page describes how to work with the source code of *Remote Support Tool* and how to build the application for yourself.
+This page describes how to work with the source code and how to build the application for yourself.
 
 
 Development Scripts
