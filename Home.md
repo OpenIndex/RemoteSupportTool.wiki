@@ -1,4 +1,5 @@
-Documentations
-==============
+This wiki contains documentations for *Remote Support Tool* about:
 
-We're going to write some documentations about *Remote Support Tool* into this wiki during the next few days.
+-  [How to build the application for yourself.](Building)
+
+Feel free to ask your questions or help us to improve the documentations.
