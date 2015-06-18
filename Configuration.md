@@ -1,5 +1,6 @@
 This page describes the configuration values and how to configure the application for yourself.
 
+
 Configuration file
 ==================
 
@@ -27,7 +28,7 @@ There is no need to change the global configuration file ([`src/resources/config
 
 1.  Copy your configuration file with the name `config.ini` next to the executable binary (or directly into the application bundle on Mac OS X). When the application is started, the values from `config.ini` are loaded into the application.
 
-2.  Copy your configuration file with the name `config.ini` into the `misc` folder and build your executable binary via `build.sh`. In this case the configuration file is embedded into the executable file.
+2.  Copy your configuration file with the name `config.ini` into the `misc` folder and build your executable binary via `build.sh` / `build.bat`. In this case the configuration file is embedded into the executable file and automatically loaded on startup.
 
 
 Configuration values
@@ -66,3 +67,13 @@ Configuration values
 | `settings` | `ssh-provided-key-password` | password to encrypt an embedded keyfile |
 | `settings` | `vnc-application`           | path to VNC server application |
 | `settings` | `vnc-parameters`            | parameters for the VNC server application |
+
+
+SSH private key
+===============
+
+If key based authentication at a SSH server is used, you can provide the SSH private key (RSA or DSA) together with the application.
+
+1.  Copy your SSH key file with the name `ssh.key` next to the executable binary (or directly into the application bundle on Mac OS X). When the application is started, the SSH key will be automatically preselected by the application.
+
+2.  Copy your SSH key file with the name `ssh.key` into the `misc` folder and build your executable binary via `build.sh` / `build.bat`. In this case the SSH key file is embedded into the executable file and automatically loaded on startup. If the embedded SSH key file is encrypted with a password, you can provide this password with the `ssh-provided-key-password` configuration value in the `settings` section.
