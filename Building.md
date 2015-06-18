@@ -47,7 +47,7 @@ sudo pip install paramiko numpy pillow psutil==2.2.1
 Build Environment
 =================
 
-In order to build executable binaries for *Remote Support Tool*, you will have to setup a runtime environment and install PyInstaller in additio. The required steps depend on your operating system.
+In order to build executable binaries for *Remote Support Tool*, you will have to setup a runtime environment and install PyInstaller in addition. The required steps depend on your operating system.
 
 
 Setup a build environment for Windows
