@@ -1,6 +1,28 @@
 This page describes how internationalization is realized and how to localize the application for yourself.
 
 
+Create new translations
+=======================
+
+-  Download and install a translation software, that supports [GNU gettext](https://www.gnu.org/software/gettext/) (`*.po` / `*.pot` files) - e.g. [Poedit](http://poedit.net/).
+
+-  Open the translation catalog at `misc/Remote-Support-Tool.pot` into the translation software and enter your translations.
+
+-  Save the translations into `src/locales/$LANGUAGE/LC_MESSAGES/Remote-Support-Tool.po` (with the ISO code of your translated language for `$LANGUAGE` - e.g. `en`, `es`, `fr`).
+
+-  Also save the compiled translation file at `src/locales/$LANGUAGE/LC_MESSAGES/Remote-Support-Tool.mo`.
+
+
+Edit existing translations
+==========================
+
+-  Download and install a translation software, that supports [GNU gettext](https://www.gnu.org/software/gettext/) (`*.po` / `*.pot` files) - e.g. [Poedit](http://poedit.net/).
+
+-  Open the translation file `src/locales/$LANGUAGE/LC_MESSAGES/Remote-Support-Tool.po` (with the ISO code of your translated language for `$LANGUAGE` - e.g. `en`, `es`, `fr`) into the translation software and enter your modifications.
+
+-  Save the modified translation file into `src/locales/$LANGUAGE/LC_MESSAGES/Remote-Support-Tool.po` and also update the compiled translation file at `src/locales/$LANGUAGE/LC_MESSAGES/Remote-Support-Tool.mo`.
+
+
 Translation scripts
 ===================
 
