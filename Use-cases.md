@@ -47,6 +47,42 @@ VNC connection through SSH tunnel
 
 ![VNC connection through SSH tunnel](https://raw.githubusercontent.com/OpenIndex/RemoteSupportTool/master/misc/use-cases/vnc-through-ssh-tunnel.png)
 
+In this scenario *Alice* sends her screen through a secure connection (SSH tunnel) to *Bob*.
+
+
+Tasks for *Bob*
+---------------
+
+-  *Bob* has to install a SSH daemon on his machine. 
+-  *Bob* should create a separate user account, that is used for authentication via SSH on his machine. Authentication may be realized with password or public/private key.
+-  In case that *Bob* sits behind a router / NAT, he has to open port 22 in his router / NAT and has to forward incoming traffic from this port to his local machine.
+-  *Bob* has to start a [VNC client](VNC-clients) in listening mode.
+-  *Bob* has to tell *Alice* his public IP address, the port number of his SSH daemon and the port number to access his VNC client.
+
+
+Tasks for *Alice*
+-----------------
+
+-  *Alice* enters *Bob*'s IP address and both port numbers into her *Remote Support Tool* and clicks `Connect`.
+
+> **Notice:**
+>
+> *Remote Support Tool* automatically opens the SSH tunnel. The corresponding `ssh` command looks like:
+> ```
+> ssh -C -x -L 5500:localhost:5000 -p $SSH_PORT $SSH_USER@$ADDRESS
+> ```
+
+Advantages
+----------
+
+-  VNC traffic is transferred encrypted.
+
+
+Disadvantages
+-------------
+
+-  *Bob* has to open a port in the firewall of his router / NAT, what can be a security risk.
+
 
 VNC connection through SSH gateway
 ==================================
