@@ -19,16 +19,7 @@ Tasks for *Bob*
 ---------------
 
 -  In case that *Bob* sits behind a router / NAT, he has to open port 5500 in his router / NAT and has to forward incoming traffic from this port to his local machine.
-
--  *Bob* has to start a VNC client in listening mode - e.g. in Debian:
-   ```
-   xtightvncviewer -listen
-   ```
-   or
-   ```
-   vncviewer -listen
-   ```
-
+-  *Bob* has to start a [VNC client](VNC-clients) in listening mode.
 -  *Bob* has to tell *Alice* his public IP address and the port number to access his VNC client.
 
 
