@@ -71,6 +71,10 @@ Tasks for *Alice*
 > ```bash
 > ssh -C -x -L 5500:localhost:5500 -p $SSH_PORT $SSH_USER@$ADDRESS
 > ```
+> with
+> -  `$SSH_PORT` as the port number of *Bob*'s SSH daemon
+> -  `$SSH_USER` as the user name to authenticate at *Bob*'s SSH daemon
+> -  `$ADDRESS` as *Bob*'s public IP address / hostname
 
 Advantages
 ----------
@@ -118,6 +122,10 @@ Tasks for *Alice*
 > ```bash
 > ssh -C -x -L 5500:localhost:5500 -p $SSH_PORT $SSH_USER@$ADDRESS
 > ```
+> with
+> -  `$SSH_PORT` as the number of the previously opened port (`12345`)
+> -  `$SSH_USER` as the user name to authenticate at *Bob*'s SSH daemon
+> -  `$ADDRESS` as public IP address / hostname of the SSH gateway
 
 Advantages
 ----------
