@@ -12,6 +12,44 @@ Direct VNC connection
 
 ![direct VNC connection](https://raw.githubusercontent.com/OpenIndex/RemoteSupportTool/master/misc/use-cases/vnc-unencrypted.png)
 
+In this scenario *Alice* sends her desktop through an unencrypted VNC connection to *Bob*. 
+
+
+Tasks for *Bob*
+---------------
+
+-  In case that *Bob* sits behind a router / NAT, he has to open port 5500 in his router / NAT and has to forward incoming traffic from this port to his local machine.
+
+-  *Bob* has to start a VNC client in listening mode - e.g. in Debian:
+   ```
+   xtightvncviewer -listen
+   ```
+   or
+   ```
+   vncviewer -listen
+   ```
+
+-  *Bob* has to tell *Alice* his public IP address and the port number to access his VNC client.
+
+
+Tasks for *Alice*
+-----------------
+
+-  *Alice* enters *Bob*'s IP address and port number into her *Remote Support Tool* and clicks `Connect`.
+
+
+Advantages
+----------
+
+-  best possible performance - because there is no overhead for encryption / decryption
+
+
+Disadvantages
+-------------
+
+-  VNC traffic is transferred unencrypted. This method should not be used when communicating over the internet.
+-  *Bob* has to open a port in the firewall of his router / NAT, what can be a security risk.
+
 
 VNC connection through SSH tunnel
 =================================
