@@ -67,7 +67,7 @@ Tasks for *Alice*
 
 > **Notice:**
 >
-> *Remote Support Tool* automatically opens the SSH tunnel. The corresponding `ssh` command looks like:
+> *Remote Support Tool* automatically opens the SSH tunnel for *Alice*. The corresponding `ssh` command looks like:
 > ```bash
 > ssh -C -x -L 5500:localhost:5500 -p $SSH_PORT $SSH_USER@$ADDRESS
 > ```
@@ -118,7 +118,7 @@ Tasks for *Alice*
 
 > **Notice:**
 >
-> *Remote Support Tool* automatically opens the SSH tunnel. The corresponding `ssh` command looks like:
+> *Remote Support Tool* automatically opens the SSH tunnel for *Alice*. The corresponding `ssh` command looks like:
 > ```bash
 > ssh -C -x -L 5500:localhost:5500 -p $SSH_PORT $SSH_USER@$ADDRESS
 > ```
