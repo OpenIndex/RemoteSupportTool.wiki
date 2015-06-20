@@ -18,7 +18,7 @@ In this scenario *Alice* sends her desktop through an unencrypted VNC connection
 Tasks for *Bob*
 ---------------
 
--  In case that *Bob* sits behind a router / NAT, he has to open port 5500 in his router / NAT and has to forward incoming traffic from this port to his local machine.
+-  In case that *Bob* sits behind a router / NAT, he has to open the VNC port (5500) in his router / NAT and has to forward incoming traffic from this port to his local machine, where the VNC client is listening.
 -  *Bob* has to start a [VNC client](VNC-clients) in listening mode.
 -  *Bob* has to tell *Alice* his public IP address and the port number to access his VNC client.
 
@@ -54,8 +54,8 @@ Tasks for *Bob*
 ---------------
 
 -  *Bob* has to install a SSH daemon on his machine. 
--  *Bob* should create a separate user account, that is used for authentication via SSH on his machine. Authentication may be realized with password or public/private key.
--  In case that *Bob* sits behind a router / NAT, he has to open port 22 in his router / NAT and has to forward incoming traffic from this port to his local machine.
+-  *Bob* should create a separate user account, that is used for authentication via SSH on his machine. Authentication may be realized with password or public / private key.
+-  In case that *Bob* sits behind a router / NAT, he has to open the SSH port (22) in his router / NAT and has to forward incoming traffic from this port to his local machine, where the SSH daemon is listening.
 -  *Bob* has to start a [VNC client](VNC-clients) in listening mode.
 -  *Bob* has to tell *Alice* his public IP address, the port number of his SSH daemon and the port number to access his VNC client.
 
