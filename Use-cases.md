@@ -68,8 +68,8 @@ Tasks for *Alice*
 > **Notice:**
 >
 > *Remote Support Tool* automatically opens the SSH tunnel. The corresponding `ssh` command looks like:
-> ```
-> ssh -C -x -L 5500:localhost:5000 -p $SSH_PORT $SSH_USER@$ADDRESS
+> ```bash
+> ssh -C -x -L 5500:localhost:5500 -p $SSH_PORT $SSH_USER@$ADDRESS
 > ```
 
 Advantages
@@ -89,3 +89,44 @@ VNC connection through SSH gateway
 
 ![VNC connection through SSH gateway](https://raw.githubusercontent.com/OpenIndex/RemoteSupportTool/master/misc/use-cases/vnc-through-ssh-gateway.png)
 
+In this scenario *Alice* sends her screen through a secure connection (SSH tunnel) through a SSH gateway to *Bob*.
+
+
+Tasks for *Bob*
+---------------
+
+-  *Bob* has to install a SSH daemon on his machine. 
+-  *Bob* should create a separate user account, that is used for authentication via SSH on his machine. Authentication may be realized with password or public / private key.
+-  *Bob* has to open a reverse SSH tunnel to the gateway server - e.g.
+
+   ```bash
+   ssh -C -x -R 0.0.0.0:12345:localhost:22 $GATEWAY_USER@$GATEWAY_ADDRESS
+   ```
+   opens port `12345` on the gateway server and forwards incoming traffic to *Bob*'s local SSH daemon on port `22`.
+-  *Bob* has to start a [VNC client](VNC-clients) in listening mode.
+-  *Bob* has to tell *Alice* the IP address of the SSH gateway, the port number of the SSH gateway and the port number to access his VNC client.
+
+
+Tasks for *Alice*
+-----------------
+
+-  *Alice* enters the IP address of the SSH gateway and both port numbers into her *Remote Support Tool* and clicks `Connect`.
+
+> **Notice:**
+>
+> *Remote Support Tool* automatically opens the SSH tunnel. The corresponding `ssh` command looks like:
+> ```bash
+> ssh -C -x -L 5500:localhost:5500 -p $SSH_PORT $SSH_USER@$ADDRESS
+> ```
+
+Advantages
+----------
+
+-  VNC traffic is transferred encrypted.
+-  No port forwarding in a router / NAT is required - neither for *Alice* nor for *Bob*.
+
+
+Disadvantages
+-------------
+
+-  VNC traffic is partially double encrypted. This leads to more overhead and therefore the performance is less good.
