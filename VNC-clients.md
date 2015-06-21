@@ -63,3 +63,20 @@ RealVNC on Linux
    ```bash
    xvnc4viewer -listen
    ```
+
+TigerVNC
+========
+
+The VNC client of [TigerVNC](http://tigervnc.org/) is available for Windows, Mac OS X and Linux and also supports listening mode. But we did not test this and can't give any further advices so far.
+
+
+TurboVNC
+========
+
+The VNC client of [TurboVNC](http://www.turbovnc.org/) is available for Windows, Mac OS X and Linux and also supports listening mode. But we did not test this and can't give any further advices so far.
+
+
+UltraVNC
+========
+
+The VNC client of [UltraVNC](http://www.uvnc.com/) is available for Windows and also supports listening mode (according to the [documentation](http://www.uvnc.com/docs/uvnc-viewer.html)). But we did not test this and can't give any further advices so far.
