@@ -136,7 +136,7 @@ The build environment allows you to build executable binaries with the provided 
 
 > **Notice:**
 >
-> **PyInstaller** 2.1, which is currently installed through **pip**, seems to have a bug on linux systems. As long as no newer version is available via **pip** you should consider to install the latest development build.
+> Make sure to use **PyInstaller** in version 3 or newer. In case of problems with the build process you can try to install the latest development build as described above.
 
 > **Notice:**
 >
