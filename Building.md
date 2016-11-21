@@ -102,6 +102,10 @@ cd C:\Python27\Scripts
 pip.exe install pyinstaller
 ```
 
+> **Notice:**
+>
+> There are some problems with **PyInstaller** 3.2 on Windows systems. Until no newer version is available through **pip** you should use the latest development build.
+
 
 Setup a build environment for Mac OS X
 --------------------------------------
