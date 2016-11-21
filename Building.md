@@ -31,7 +31,7 @@ The runtime environment allows you to start the application (and test your chang
 -  Open the command line (`cmd.exe`) and execute the following commands to install the **required Python modules**:
    ```
    cd C:\Python27\Scripts
-   pip.exe install paramiko pillow psutil==2.2.1
+   pip.exe install paramiko pillow pycrypto psutil==2.2.1
    ```
 
 
