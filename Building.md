@@ -50,7 +50,7 @@ The runtime environment allows you to start the application (and test your chang
 
 -  Open a terminal and enter the following commands in order to install the **required Python modules**:
    ```
-   sudo pip install paramiko numpy pillow psutil==2.2.1
+   sudo pip install paramiko pycrypto numpy pillow psutil==2.2.1
    ```
 
 
