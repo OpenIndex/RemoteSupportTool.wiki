@@ -132,6 +132,26 @@ Configuration values
 | `session`  | `ssh-keyfile`                    | path to SSH key file |
 
 
+Example for a custom configuration
+----------------------------------
+
+For the customers of OpenIndex.de we're using the following customized 
+`config.ini`:
+
+```
+[about]
+company-name = OpenIndex
+company-website = http://openindex.de/
+company-website-title = OpenIndex.de
+
+[session]
+host = openindex.de
+ssh-enabled = yes
+ssh-user = support
+ssh-port = 55555
+```
+
+
 SSH private key
 ===============
 
