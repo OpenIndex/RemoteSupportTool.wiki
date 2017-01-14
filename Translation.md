@@ -1,45 +1,102 @@
-This page describes how internationalization is realized and how to localize the application for yourself.
+This page describes how internationalization is realized and how to localize the 
+application for yourself.
 
 
-Create new translations
-=======================
+Requirements
+============
 
--  Download and install a translation software, that supports [GNU gettext](https://www.gnu.org/software/gettext/) (`*.po` / `*.pot` files) - e.g. [Poedit](http://poedit.net/).
-
--  Open the translation catalog at `misc/Remote-Support-Tool.pot` into the translation software and enter your translations.
-
--  Save the translations into `src/locales/$LANGUAGE/LC_MESSAGES/Remote-Support-Tool.po` (with the ISO code of your translated language for `$LANGUAGE` - e.g. `en`, `es`, `fr`).
-
--  Also save the compiled translation file at `src/locales/$LANGUAGE/LC_MESSAGES/Remote-Support-Tool.mo`.
+In order to extract and compile custom translations you need to install 
+[GNU gettext](https://www.gnu.org/software/gettext/) on your system.
 
 
-Edit existing translations
-==========================
+Windows
+-------
 
--  Download and install a translation software, that supports [GNU gettext](https://www.gnu.org/software/gettext/) (`*.po` / `*.pot` files) - e.g. [Poedit](http://poedit.net/).
+For Windows systems you can download the required binaries from the 
+[GnuWin32 project](http://gnuwin32.sourceforge.net/packages/gettext.htm). 
 
--  Open the translation file `src/locales/$LANGUAGE/LC_MESSAGES/Remote-Support-Tool.po` (with the ISO code of your translated language for `$LANGUAGE` - e.g. `en`, `es`, `fr`) into the translation software and enter your modifications.
+After GNU gettext was installed, you need to add the `bin` folder (containing 
+the GNU gettext binaries) to your `PATH` environment variable.
 
--  Save the modified translation file into `src/locales/$LANGUAGE/LC_MESSAGES/Remote-Support-Tool.po` and also update the compiled translation file at `src/locales/$LANGUAGE/LC_MESSAGES/Remote-Support-Tool.mo`.
+Alternatively you can edit `init.tcl` and enter the full path of the *gettext*
+applications - e.g.:
+
+```
+set XGETTEXT "C:/Program Files (x86)/GnuWin32/bin/xgettext.exe"
+set MSGFMT "C:/Program Files (x86)/GnuWin32/bin/msgfmt.exe"
+set MSGMERGE "C:/Program Files (x86)/GnuWin32/bin/msgmerge.exe"
+```
+
+> **TODO**:
+>
+> Needs further testing.
 
 
-Translation scripts
-===================
+Mac OS X
+--------
 
-Internationalization is realized with Python's [gettext module](https://docs.python.org/2/library/gettext.html). The repository contains the following scripts, that may be helpful when you make changes to the translation strings in source code:
+> **TODO**:
+>
+> Add documentation. Needs further testing.
 
--  `i18n-extract.sh` extracts all translatable string from the source code into a translation template at `misc/Remote-Support-Tool.pot`
 
--  `i18n-merge.sh` merges changed translatable string from the source code into the translation files at `src/locales/*/LC_MESSAGES/*.po`
+Linux
+-----
 
--  `i18n-compile.sh` creates binary translations files at `src/locales/*/LC_MESSAGES/*.mo` from `src/locales/*/LC_MESSAGES/*.po`
-
-You need to install [GNU gettext](https://www.gnu.org/software/gettext/) on your system in order to use these scripts - e.g. in Debian via
+GNU gettext is available for mostly all linux distributions. If it is not 
+installed yet, install the corresponding package - e.g. for Debian / Ubuntu:
 
 ```
 sudo apt-get install gettext
 ```
 
-> **Notice:**
->
-> The `i18n-*` scripts are only tested on Linux systems so far. But it should also work on OS X as long as GNU gettext is correctly installed. There are currently no equivalent batch scripts for Windows available.
+
+Create new translations
+=======================
+
+-   Download and install a translation software, that supports 
+    [GNU gettext](https://www.gnu.org/software/gettext/) (`*.po`/`*.pot` files) 
+    like [Poedit](http://poedit.net/).
+
+-   Open the translation catalog at `misc/i18n/app-support.pot` into the 
+    translation software and enter your translations.
+
+-   Save the translations into `misc/i18n/app-support/$LANGUAGE.po` (with the 
+    ISO code of your translated language for `$LANGUAGE`, e.g. `en`, `es`, `fr`).
+
+-   Execute the `i18n-compile.tcl` / `i18n-compile.bat` in order to compile
+    the translation files.
+
+
+Edit existing translations
+==========================
+
+-   Download and install a translation software, that supports 
+    [GNU gettext](https://www.gnu.org/software/gettext/) (`*.po`/`*.pot` files) 
+    like [Poedit](http://poedit.net/).
+
+-   Open the translation file `misc/i18n/app-support/$LANGUAGE.po` (with the ISO 
+    code of your translated language for `$LANGUAGE`, e.g. `en`, `es`, `fr`) 
+    into the translation software and enter your modifications.
+
+-   Save the modified translation file.
+
+-   Execute the `i18n-compile.tcl` / `i18n-compile.bat` in order to compile
+    the translation files.
+
+
+Translation scripts
+===================
+
+The repository contains the following scripts, that may be helpful when you make 
+changes to the translation strings in source code:
+
+-   `i18n-extract.tcl` / `i18n-extract.bat` extracts all translatable string 
+    from  the source code into the translation template at 
+    `misc/i18n/app-support.pot`.
+
+-   `i18n-merge.tcl` / `i18n-merge.bat` merges changed translatable string from 
+    the source code into the translation files at `misc/i18n/app-support/*.po`.
+
+-   `i18n-compile.tcl` / `i18n-compile.bat` compiles translations files at 
+    `src/lib/app-support/msgs/*.msg` from `misc/i18n/app-support/*.po`
