@@ -27,17 +27,13 @@ set MSGFMT "C:/Program Files (x86)/GnuWin32/bin/msgfmt.exe"
 set MSGMERGE "C:/Program Files (x86)/GnuWin32/bin/msgmerge.exe"
 ```
 
-> **TODO**:
->
-> Needs further testing.
-
 
 Mac OS X
 --------
 
 > **TODO**:
 >
-> Add documentation. Needs further testing.
+> Add documentation.
 
 
 Linux
