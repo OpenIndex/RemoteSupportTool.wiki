@@ -163,7 +163,7 @@ Example for a custom configuration
 For the customers of OpenIndex.de we're using the following customized 
 `config.ini`:
 
-```
+```ini
 [about]
 company-name = OpenIndex
 company-website = http://openindex.de/
