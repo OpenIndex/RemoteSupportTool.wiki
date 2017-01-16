@@ -197,7 +197,7 @@ together with the application.
 > You can create a `ssh.key` file with the `ssh-keygen.tcl` / `ssh-keygen.bat` 
 > script or with the following command:
 > 
-> ```
+> ```bash
 > ssh-keygen -t rsa -b 4096 -f ssh.key
 > ```
 >
