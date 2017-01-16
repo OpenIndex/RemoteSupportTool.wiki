@@ -54,82 +54,107 @@ default values, in one of these ways:
 Configuration values
 --------------------
 
-| Section    | Key                              | Description |
-| ---------- | -------------------------------- | ----------- |
-| `about`    | `company-name`                   | company name, shown in the about dialog |
-| `about`    | `company-website`                | company website, shown in the about dialog |
-| `about`    | `company-website-title`          | title of the company website, shown on the link button in the about dialog |
-| `about`    | `repository`                     | URL of the applications source code repository, linked in the about dialog |
-| `about`    | `authors`                        | additional authors shown in the about dialog, multiple authors can be separated with semicolon |
-| `gui`      | `background`                     | background color of dialogs and components |
-| `gui`      | `application-window-width`       | initial width of the application dialog (in px) |
-| `gui`      | `application-window-height`      | initial height of the application dialog (in px) |
-| `gui`      | `application-window-min-width`   | minimal width of the application dialog (in px) |
-| `gui`      | `application-window-min-height`  | minimal height of the application dialog (in px) |
-| `gui`      | `about-window-width`             | initial width of the about dialog (in px) |
-| `gui`      | `about-window-height`            | initial height of the about dialog (in px) |
-| `gui`      | `about-window-min-width`         | minimal width of the about dialog (in px) |
-| `gui`      | `about-window-min-height`        | minimal height of the about dialog (in px) |
-| `gui`      | `settings-window-width`          | initial width of the settings dialog (in px) |
-| `gui`      | `settings-window-height`         | initial height of the settings dialog (in px) |
-| `gui`      | `settings-window-min-width`      | minimal width of the settings dialog (in px) |
-| `gui`      | `settings-window-min-height`     | minimal height of the settings dialog (in px) |
-| `gui`      | `title-background`               | background color of titles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `title-foreground`               | foreground color of titles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `title-foreground-disabled`      | foreground color of disabled titles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `title-font-family`              | font family of titles, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) |
-| `gui`      | `title-font-size`                | font size of titles (in pt) |
-| `gui`      | `title-font-weight`              | font weight of titles, e.g. `normal` or `bold` |
-| `gui`      | `subtitle-background`            | background color of subtitles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `subtitle-foreground`            | foreground color of subtitles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `subtitle-foreground-disabled`   | foreground color of disabled subtitles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `subtitle-font-family`           | font family of subtitles, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
-| `gui`      | `subtitle-font-size`             | font size of subtitles (in pt) |
-| `gui`      | `subtitle-font-weight`           | font weight of subtitles, e.g. `normal` or `bold` |
-| `gui`      | `label-background`               | background color of labels, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `label-foreground`               | foreground color of labels, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `label-foreground-disabled`      | foreground color of disabled labels, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `label-font-family`              | font family of labels, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
-| `gui`      | `label-font-size`                | font size of labels (in pt) |
-| `gui`      | `label-font-weight`              | font weight of labels, e.g. `normal` or `bold` |
-| `gui`      | `button-background`              | background color of buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `button-background-active`       | background color of active buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `button-foreground`              | foreground color of buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `button-foreground-active`       | foreground color of active buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `button-foreground-disabled`     | foreground color of disabled buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `button-font-family`             | font family of buttons, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
-| `gui`      | `button-font-size`               | font size of buttons (in pt) |
-| `gui`      | `button-font-weight`             | font weight of buttons, e.g. `normal` or `bold` |
-| `gui`      | `checkbutton-background`         | background color of checkboxes, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `checkbutton-background-active`  | background color of active checkboxes, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `checkbutton-foreground`         | foreground color of checkboxes, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `checkbutton-foreground-active`  | foreground color of active checkboxes, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `checkbutton-font-family`        | font family of checkboxes, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
-| `gui`      | `checkbutton-font-size`          | font size of checkboxes (in pt) |
-| `gui`      | `checkbutton-font-weight`        | font weight of checkboxes, e.g. `normal` or `bold` |
-| `gui`      | `entry-background`               | background color of text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `entry-background-disabled`      | background color of disabled text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `entry-background-readonly`      | background color of readonly text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `entry-foreground`               | foreground color of text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `entry-foreground-disabled`      | foreground color of disabled text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `entry-font-family`              | font family of text fields, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
-| `gui`      | `entry-font-size`                | font size of text fields (in pt) |
-| `gui`      | `entry-font-weight`              | font weight of text fields, e.g. `normal` or `bold` |
-| `gui`      | `status-background`              | background color of the status bar, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `status-foreground`              | foreground color of the status bar, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `status-foreground-disabled`     | foreground color of disabled elements in the status bar, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `gui`      | `status-font-family`             | font family of text in the status bar, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
-| `gui`      | `status-font-size`               | font size of text in the status bar (in pt) |
-| `gui`      | `status-font-weight`             | font weight of text in the status bar, e.g. `normal` or `bold` |
-| `session`  | `host`                           | IP / hostname of the listening VNC client |
-| `session`  | `port`                           | port nr of the listening VNC client |
-| `session`  | `vnc-application`                | path to VNC server application |
-| `session`  | `vnc-parameters`                 | parameters for the VNC server application |
-| `session`  | `ssh-enabled`                    | SSH encryption is enabled (`yes` or `no`) |
-| `session`  | `ssh-application`                | path to OpenSSH application |
-| `session`  | `ssh-port`                       | port nr of the SSH server |
-| `session`  | `ssh-user`                       | username to connect with the SSH server |
-| `session`  | `ssh-keyfile`                    | path to SSH key file |
+
+### Attribution settings
+
+The following settings may be used in the `[about]` section of the configuration 
+file:
+
+
+| Key                              | Description |
+| -------------------------------- | ----------- |
+| `company-name`                   | company name, shown in the about dialog |
+| `company-website`                | company website, shown in the about dialog |
+| `company-website-title`          | title of the company website, shown on the link button in the about dialog |
+| `repository`                     | URL of the applications source code repository, linked in the about dialog |
+| `authors`                        | additional authors shown in the about dialog, multiple authors can be separated with semicolon |
+
+
+### GUI settings
+
+The following settings may be used in the `[gui]` section of the configuration 
+file:
+
+| Key                              | Description |
+| -------------------------------- | ----------- |
+| `background`                     | background color of dialogs and components |
+| `application-window-width`       | initial width of the application dialog (in px) |
+| `application-window-height`      | initial height of the application dialog (in px) |
+| `application-window-min-width`   | minimal width of the application dialog (in px) |
+| `application-window-min-height`  | minimal height of the application dialog (in px) |
+| `about-window-width`             | initial width of the about dialog (in px) |
+| `about-window-height`            | initial height of the about dialog (in px) |
+| `about-window-min-width`         | minimal width of the about dialog (in px) |
+| `about-window-min-height`        | minimal height of the about dialog (in px) |
+| `settings-window-width`          | initial width of the settings dialog (in px) |
+| `settings-window-height`         | initial height of the settings dialog (in px) |
+| `settings-window-min-width`      | minimal width of the settings dialog (in px) |
+| `settings-window-min-height`     | minimal height of the settings dialog (in px) |
+| `title-background`               | background color of titles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `title-foreground`               | foreground color of titles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `title-foreground-disabled`      | foreground color of disabled titles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `title-font-family`              | font family of titles, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) |
+| `title-font-size`                | font size of titles (in pt) |
+| `title-font-weight`              | font weight of titles, e.g. `normal` or `bold` |
+| `subtitle-background`            | background color of subtitles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `subtitle-foreground`            | foreground color of subtitles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `subtitle-foreground-disabled`   | foreground color of disabled subtitles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `subtitle-font-family`           | font family of subtitles, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
+| `subtitle-font-size`             | font size of subtitles (in pt) |
+| `subtitle-font-weight`           | font weight of subtitles, e.g. `normal` or `bold` |
+| `label-background`               | background color of labels, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `label-foreground`               | foreground color of labels, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `label-foreground-disabled`      | foreground color of disabled labels, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `label-font-family`              | font family of labels, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
+| `label-font-size`                | font size of labels (in pt) |
+| `label-font-weight`              | font weight of labels, e.g. `normal` or `bold` |
+| `button-background`              | background color of buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `button-background-active`       | background color of active buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `button-foreground`              | foreground color of buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `button-foreground-active`       | foreground color of active buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `button-foreground-disabled`     | foreground color of disabled buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `button-font-family`             | font family of buttons, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
+| `button-font-size`               | font size of buttons (in pt) |
+| `button-font-weight`             | font weight of buttons, e.g. `normal` or `bold` |
+| `checkbutton-background`         | background color of checkboxes, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `checkbutton-background-active`  | background color of active checkboxes, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `checkbutton-foreground`         | foreground color of checkboxes, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `checkbutton-foreground-active`  | foreground color of active checkboxes, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `checkbutton-font-family`        | font family of checkboxes, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
+| `checkbutton-font-size`          | font size of checkboxes (in pt) |
+| `checkbutton-font-weight`        | font weight of checkboxes, e.g. `normal` or `bold` |
+| `entry-background`               | background color of text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `entry-background-disabled`      | background color of disabled text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `entry-background-readonly`      | background color of readonly text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `entry-foreground`               | foreground color of text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `entry-foreground-disabled`      | foreground color of disabled text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `entry-font-family`              | font family of text fields, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
+| `entry-font-size`                | font size of text fields (in pt) |
+| `entry-font-weight`              | font weight of text fields, e.g. `normal` or `bold` |
+| `status-background`              | background color of the status bar, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `status-foreground`              | foreground color of the status bar, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `status-foreground-disabled`     | foreground color of disabled elements in the status bar, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
+| `status-font-family`             | font family of text in the status bar, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
+| `status-font-size`               | font size of text in the status bar (in pt) |
+| `status-font-weight`             | font weight of text in the status bar, e.g. `normal` or `bold` |
+
+
+### Session settings
+
+The following settings may be used in the `[session]` section of the 
+configuration file:
+
+| Key                              | Description |
+| -------------------------------- | ----------- |
+| `host`                           | IP / hostname of the listening VNC client |
+| `port`                           | port nr of the listening VNC client |
+| `vnc-application`                | path to VNC server application |
+| `vnc-parameters`                 | parameters for the VNC server application |
+| `ssh-enabled`                    | SSH encryption is enabled (`yes` or `no`) |
+| `ssh-application`                | path to OpenSSH application |
+| `ssh-port`                       | port nr of the SSH server |
+| `ssh-user`                       | username to connect with the SSH server |
+| `ssh-keyfile`                    | path to SSH key file |
 
 
 Example for a custom configuration
