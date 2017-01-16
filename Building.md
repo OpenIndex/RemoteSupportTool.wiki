@@ -30,7 +30,7 @@ Linux
 Tcl is available for mostly all linux distributions. If it is not installed yet,
 install the corresponding package - e.g. for Debian / Ubuntu:
 
-```
+```bash
 sudo apt-get install tcl
 ```
 
