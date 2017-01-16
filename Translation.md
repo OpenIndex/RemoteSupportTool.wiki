@@ -21,7 +21,7 @@ the GNU gettext binaries) to your `PATH` environment variable.
 Alternatively you can edit `init.tcl` and enter the full path of the *gettext*
 applications - e.g.:
 
-```
+```batch
 set XGETTEXT "C:/Program Files (x86)/GnuWin32/bin/xgettext.exe"
 set MSGFMT "C:/Program Files (x86)/GnuWin32/bin/msgfmt.exe"
 set MSGMERGE "C:/Program Files (x86)/GnuWin32/bin/msgmerge.exe"
@@ -46,7 +46,7 @@ Linux
 GNU gettext is available for mostly all linux distributions. If it is not 
 installed yet, install the corresponding package - e.g. for Debian / Ubuntu:
 
-```
+```bash
 sudo apt-get install gettext
 ```
 
