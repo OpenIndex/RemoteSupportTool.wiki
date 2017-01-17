@@ -6,7 +6,7 @@ Requirements
 ============
 
 The only requirement in order to run and build the application from source code 
-is Tcl.
+is [Tcl](http://tcl.tk/).
 
 
 Windows
@@ -21,18 +21,45 @@ further steps required.
 Mac OS X
 --------
 
-Tcl is provided by Mac OS X by default. There are no further steps required.
+Tcl is provided in Mac OS X by default. There are no further steps required.
+
+[Wine](https://www.winehq.org/) is an **optional** requirement for builds on 
+Mac OS X. This application is required in order to start 
+`utils/ResourceHacker.exe` during the build process. 
+
+> **Notice**
+>
+> If Wine is not present on your system, there are still Windows executables 
+> created. But the created Windows executables don't contain the correct 
+> application icon and version info. Of course you can also post process the 
+> created Windows executables manually afterwards.
 
 
 Linux
 -----
 
-Tcl is available for mostly all linux distributions. If it is not installed yet,
-install the corresponding package - e.g. for Debian / Ubuntu:
+Tcl is available for mostly all linux distributions. If Tcl is not installed 
+yet, install the corresponding package - e.g. for Debian / Ubuntu:
 
 ```bash
 sudo apt-get install tcl
 ```
+
+[Wine](https://www.winehq.org/) is an **optional** requirement for builds on 
+Linux. This application is required in order to start `utils/ResourceHacker.exe` 
+during the build process. If Wine is not installed yet, install the 
+corresponding package - e.g. for Debian / Ubuntu:
+
+```bash
+sudo apt-get install wine
+```
+
+> **Notice**
+>
+> If Wine is not present on your system, there are still Windows executables 
+> created. But the created Windows executables don't contain the correct 
+> application icon and version info. Of course you can also post process the 
+> created Windows executables manually afterwards.
 
 
 Development Scripts
