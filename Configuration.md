@@ -1,204 +1,170 @@
-This page describes the configuration values and how to configure the 
-application for yourself.
+This page describes how to customize the application for yourself.
 
 
-Configuration file
+Customer Support Tool
+=====================
+
+Any customization of *Customer Support Tool* (besides the source code itself) can be done through the files in the [`Customer/src/main/resources/de/openindex/support/customer/resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources) directory.
+
+The following screenshot shows an example for a branded *Customer Support Tool* with custom default settings, custom translations and a company logo on the sidebar:
+
+![branded customer window](images/customer-window-branded.png)
+
+
+Application settings
+--------------------
+
+All application settings are stored in the [`application.properties`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application.properties) file. You may provide customization for different languages e.g. by creating a [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application_de.properties) file (for German language). If a value in [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application_de.properties) is not present, the program will use the default value from [`application.properties`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application.properties).
+
+| Key                 | Description                                                                                   |
+| ------------------- | --------------------------------------------------------------------------------------------- |
+| `name`              | internal name of the application; used to create the work directory in users home directory   |
+| `title`             | readable title of the application                                                             |
+| `version`           | version number of the application; automatically replaced during the build process            |
+| `website.author`    | website of the author / company; used in the about dialog                                     |
+| `website.source`    | website of the source code; used in the about dialog                                          |
+| `permanentOptions`  | permanently save and load application settings in users home directory                        |
+| `customTrustStore`  | allow the user to place its own truststore into his home directory                            |
+| `default.host`      | default hostname used in the application                                                      |
+| `default.port`      | default port number used in the application                                                   |
+| `default.ssl`       | enable / disable SSL encryption by default in the application                                 |
+
+Besides these there are certain settings starting with `i18n.`. These key may be used to provide translations of the application in other languages. See [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application_de.properties) as an example for a German translation.
+
+
+Application icon
+----------------
+
+The application icon is loaded from [`application.png`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application.png) and might be replaced with your own customized icon.
+
+
+Other icons
+-----------
+
+Other icons used by the application are stored in the `icon_*.png` files. These might be replaced by your own customized icons. Make sure to use an image size of 16x16 pixels.
+
+
+Sidebar images
+--------------
+
+Images placed on the left side of the application windows are stored in the `sidebar_*.png` files. These might be replaced by your own customized images. The width of the sidebar in the application windows is automatically calculated from the image width.
+
+
+Branding overlay to the sidebar
+-------------------------------
+
+If a file called `branding.png` is present in the [`resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources) directory, it is painted over the sidebar on the bottom. This image can be used to integrate a company logo into the application. The branding image should have the same width as the sidebar image itself.
+
+According to the current language you might provide different branding images - e.g. a file called `branding_de.jpg` would be used, if the application is loaded in German language.
+
+
+About the application
+---------------------
+
+The [`about.html`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources/about.html) file contains the application information shown in the about dialog. You might translate the file into other languages and append the language code to the file name like [`about_de.html`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources/about_de.html) for the German translation.
+
+The file can be formatted freely according to the [HTML 3.2 standard](http://www.htmlhelp.com/reference/wilbur/).
+
+The application title and version numbers are automatically replaced in this file during the build process.
+
+**Notice:** If you modify the application information make sure, that notes about the authors and licenses are kept intact.
+
+
+Custom truststore
+-----------------
+
+The application provides its default SSL truststore in the [`truststore.jks`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources/truststore.jks) file. The password to access the truststore is stored in the [`truststore.jks.txt`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources/truststore.jks.txt) file. This truststore is used in conjunction with the custom keystore, that is integrated into *Staff Support Tool*.
+
+
+Staff Support Tool
 ==================
 
-Each setting, that a user can enter into the application, may also be configured 
-with a configuration file. Besides this the are some more configuration values, 
-that the user can not change directly.
+Any customization of *Staff Support Tool* (besides the source code itself) can be done through the files in the [`Staff/src/main/resources/de/openindex/support/staff/resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources) directory.
+
+The following screenshot shows an example for a branded *Staff Support Tool* with a custom startup image:
+
+![branded staff window](images/staff-window-branded.png)
 
 
-Default configuration file
---------------------------
-
-The file [`src/data/config_global.ini`](https://github.com/OpenIndex/RemoteSupportTool/blob/master/src/data/config_global.ini) 
-contains the default configuration of the application and shows all supported 
-values.
-
-
-Configuration syntax
+Application settings
 --------------------
 
-The configuration file uses [INI file syntax](https://en.wikipedia.org/wiki/INI_file) 
-and contains the three main sections `[about]`, `[gui]` and `[session]`. 
+All application settings are stored in the [`application.properties`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources/application.properties) file. You may provide customization for different languages e.g. by creating a [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources/application_de.properties) file (for German language). If a value in [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources/application_de.properties) is not present, the program will use the default value from [`application.properties`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources/application.properties).
 
-For each main section there are subsections for each supported operating system, 
-e.g. `[about-windows]`, `[gui-windows]` and `[session-windows]`. If the 
-application is running on a Windows system, the configuration values from the 
-`[*-windows]` subsections are preferred. If a certain configuration in a 
-`[*-windows]` subsection is not available, the application uses the 
-configuration value from the corresponding main section.
+| Key                     | Description                                                                                   |
+| ----------------------- | --------------------------------------------------------------------------------------------- |
+| `name`                  | internal name of the application; used to create the work directory in users home directory   |
+| `title`                 | readable title of the application                                                             |
+| `version`               | version number of the application; automatically replaced during the build process            |
+| `website.author`        | website of the author / company; used in the about dialog                                     |
+| `website.source`        | website of the source code; used in the about dialog                                          |
+| `permanentOptions`      | permanently save and load application settings in users home directory                        |
+| `customKeyStore`        | allow the user to place its own keystore into his home directory                              |
+| `sshHostKeyCheck`       | enable verification of host keys, when SSH connections are established                        |
+| `default.localPort`     | default local port number used in the application                                             |
+| `default.ssh`           | enable / disable SSH tunneling by default in the application                                  |
+| `default.sshHost`       | default SSH hostname in the application                                                       |
+| `default.sshKey`        | default path to the SSH key in the application                                                |
+| `default.sshPort`       | default SSH port number in the application                                                    |
+| `default.sshKeyAuth`    | enable / disable SSH public key authentication by default in the application                  |
+| `default.sshRemotePort` | default SSH remote port number in the application                                             |
+| `default.sshUser`       | default SSH user name in the application                                                      |
+| `default.ssl`           | enable / disable SSL encryption by default in the application                                 |
+
+Besides these there are certain settings starting with `i18n.`. These key may be used to provide translations of the application in other languages. See `application_de.properties` as an example for a German translation.
 
 
-Change configuration
+Application icon
+----------------
+
+The application icon is loaded from [`application.png`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources/application.png) and might be replaced with your own customized icon.
+
+
+Other icons
+-----------
+
+Other icons used by the application are stored in the `icon_*.png` files. These might be replaced by your own customized icons. Make sure to use an image size of 16x16 pixels.
+
+
+Sidebar images
+--------------
+
+Images placed on the left side of the application windows are stored in the `sidebar_*.png` files. These might be replaced by your own customized images. The width of the sidebar in the application windows is automatically calculated from the image width.
+
+
+Branding overlay to the sidebar
+-------------------------------
+
+If a file called `branding.png` is present in the [`resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources) directory, it is painted over the sidebar on the bottom. This image can be used to integrate a company logo into the application. The branding image should have the same width as the sidebar image itself.
+
+According to the current language you might provide different branding images - e.g. a file called `branding_de.jpg` would be used, if the application is loaded in German language.
+
+
+Custom startup image
 --------------------
 
-There is no need to change the global configuration file 
-([`src/data/config_global.ini`](https://github.com/OpenIndex/RemoteSupportTool/blob/master/src/data/config_global.ini)). 
-Instead you can provide your own configuration file, that overrides the global 
-default values, in one of these ways:
-
-1.  Copy your configuration file with the name `config.ini` next to the 
-    executable binary / application bundle. When the application is started, the 
-    values from `config.ini` are loaded in addition to 
-    [`src/data/config_global.ini`](https://github.com/OpenIndex/RemoteSupportTool/blob/master/src/data/config_global.ini).
-
-2.  Copy your configuration file with the name `config.ini` into the `src/data` 
-    folder and build your executable binary via `build.tcl` / `build.bat`. In 
-    this case the configuration file is embedded into the executable file and 
-    automatically loaded on startup.
+If a file called `startup.png` is present in the [`resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources) directory, it is painted over the black background on application startup. If this file is not present, the [`application.png`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources/application.png) file is used instead.
 
 
-Configuration values
---------------------
+About the application
+---------------------
+
+The [`about.html`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources/about.html) file contains the application information shown in the about dialog. You might translate the file into other languages and append the language code to the file name like [`about_de.html`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources/about_de.html) for the German translation.
+
+The file can be formatted freely according to the [HTML 3.2 standard](http://www.htmlhelp.com/reference/wilbur/).
+
+The application title and version numbers are automatically replaced in this file during the build process.
+
+**Notice:** If you modify the application information make sure, that notes about the authors and licenses are kept intact.
 
 
-### Attribution settings
+Custom keystore
+---------------
 
-The following settings may be used in the `[about]` section of the configuration 
-file:
-
-
-| Key                              | Description |
-| -------------------------------- | ----------- |
-| `company-name`                   | company name, shown in the about dialog |
-| `company-website`                | company website, shown in the about dialog |
-| `company-website-title`          | title of the company website, shown on the link button in the about dialog |
-| `repository`                     | URL of the applications source code repository, linked in the about dialog |
-| `authors`                        | additional authors shown in the about dialog, multiple authors can be separated with semicolon |
+The application provides its default SSL keystore in the [`keystore.jks`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources/keystore.jks) file. The password to access the keystore is stored in the [`keystore.jks.txt`]((https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources/keystore.jks.txt)) file. This keystore is used in conjunction with the custom truststore, that is integrated into *Customer Support Tool*.
 
 
-### GUI settings
+Customize keystore & truststore for SSL encryption
+==================================================
 
-The following settings may be used in the `[gui]` section of the configuration 
-file:
-
-| Key                              | Description |
-| -------------------------------- | ----------- |
-| `background`                     | background color of dialogs and components |
-| `application-window-width`       | initial width of the application dialog (in px) |
-| `application-window-height`      | initial height of the application dialog (in px) |
-| `application-window-min-width`   | minimal width of the application dialog (in px) |
-| `application-window-min-height`  | minimal height of the application dialog (in px) |
-| `about-window-width`             | initial width of the about dialog (in px) |
-| `about-window-height`            | initial height of the about dialog (in px) |
-| `about-window-min-width`         | minimal width of the about dialog (in px) |
-| `about-window-min-height`        | minimal height of the about dialog (in px) |
-| `settings-window-width`          | initial width of the settings dialog (in px) |
-| `settings-window-height`         | initial height of the settings dialog (in px) |
-| `settings-window-min-width`      | minimal width of the settings dialog (in px) |
-| `settings-window-min-height`     | minimal height of the settings dialog (in px) |
-| `title-background`               | background color of titles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `title-foreground`               | foreground color of titles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `title-foreground-disabled`      | foreground color of disabled titles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `title-font-family`              | font family of titles, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) |
-| `title-font-size`                | font size of titles (in pt) |
-| `title-font-weight`              | font weight of titles, e.g. `normal` or `bold` |
-| `subtitle-background`            | background color of subtitles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `subtitle-foreground`            | foreground color of subtitles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `subtitle-foreground-disabled`   | foreground color of disabled subtitles, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `subtitle-font-family`           | font family of subtitles, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
-| `subtitle-font-size`             | font size of subtitles (in pt) |
-| `subtitle-font-weight`           | font weight of subtitles, e.g. `normal` or `bold` |
-| `label-background`               | background color of labels, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `label-foreground`               | foreground color of labels, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `label-foreground-disabled`      | foreground color of disabled labels, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `label-font-family`              | font family of labels, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
-| `label-font-size`                | font size of labels (in pt) |
-| `label-font-weight`              | font weight of labels, e.g. `normal` or `bold` |
-| `button-background`              | background color of buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `button-background-active`       | background color of active buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `button-foreground`              | foreground color of buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `button-foreground-active`       | foreground color of active buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `button-foreground-disabled`     | foreground color of disabled buttons, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `button-font-family`             | font family of buttons, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
-| `button-font-size`               | font size of buttons (in pt) |
-| `button-font-weight`             | font weight of buttons, e.g. `normal` or `bold` |
-| `checkbutton-background`         | background color of checkboxes, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `checkbutton-background-active`  | background color of active checkboxes, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `checkbutton-foreground`         | foreground color of checkboxes, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `checkbutton-foreground-active`  | foreground color of active checkboxes, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `checkbutton-font-family`        | font family of checkboxes, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
-| `checkbutton-font-size`          | font size of checkboxes (in pt) |
-| `checkbutton-font-weight`        | font weight of checkboxes, e.g. `normal` or `bold` |
-| `entry-background`               | background color of text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `entry-background-disabled`      | background color of disabled text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `entry-background-readonly`      | background color of readonly text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `entry-foreground`               | foreground color of text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `entry-foreground-disabled`      | foreground color of disabled text fields, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `entry-font-family`              | font family of text fields, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
-| `entry-font-size`                | font size of text fields (in pt) |
-| `entry-font-weight`              | font weight of text fields, e.g. `normal` or `bold` |
-| `status-background`              | background color of the status bar, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `status-foreground`              | foreground color of the status bar, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `status-foreground-disabled`     | foreground color of disabled elements in the status bar, e.g. `#c0c0c0` or a [named color](https://www.tcl.tk/man/tcl8.6/TkCmd/colors.htm) |
-| `status-font-family`             | font family of text in the status bar, e.g. name of installed font, name of a [standard font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M31) or name of a [platform specific font](https://www.tcl.tk/man/tcl8.6/TkCmd/font.htm#M41) 
-| `status-font-size`               | font size of text in the status bar (in pt) |
-| `status-font-weight`             | font weight of text in the status bar, e.g. `normal` or `bold` |
-
-
-### Session settings
-
-The following settings may be used in the `[session]` section of the 
-configuration file:
-
-| Key                              | Description |
-| -------------------------------- | ----------- |
-| `host`                           | IP / hostname of the listening VNC client |
-| `port`                           | port nr of the listening VNC client |
-| `vnc-application`                | path to VNC server application |
-| `vnc-parameters`                 | parameters for the VNC server application |
-| `ssh-enabled`                    | SSH encryption is enabled (`yes` or `no`) |
-| `ssh-application`                | path to OpenSSH application |
-| `ssh-port`                       | port nr of the SSH server |
-| `ssh-user`                       | username to connect with the SSH server |
-| `ssh-keyfile`                    | path to SSH key file |
-
-
-Example for a custom configuration
-----------------------------------
-
-For the customers of OpenIndex.de we're using the following customized 
-`config.ini`:
-
-```ini
-[about]
-company-name = OpenIndex
-company-website = http://openindex.de/
-company-website-title = OpenIndex.de
-
-[session]
-host = openindex.de
-ssh-enabled = yes
-ssh-user = support
-ssh-port = 55555
-```
-
-
-SSH private key
-===============
-
-If SSH encryption is used, you can provide the SSH private key (RSA or DSA) 
-together with the application.
-
-1.  Copy your `ssh.key` file next to the executable binary / application bundle. 
-    When the application is started, the SSH key is automatically preselected by 
-    the application.
-
-2.  Copy your `ssh.key` file into the `src/data` folder and build your 
-    executable binary via `build.tcl` / `build.bat`. In this case the SSH key 
-    file is embedded into the executable file and automatically loaded on 
-    startup.
-
-> **Notice** 
->
-> You can create a `ssh.key` file with the `ssh-keygen.tcl` / `ssh-keygen.bat` 
-> script or with the following command:
-> 
-> ```bash
-> ssh-keygen -t rsa -b 4096 -f ssh.key
-> ```
->
-> The `ssh.key` file should **not** use a passphrase.
+If you like to provide a customized application bundle, it is strongly recommended to generate your own keystore & truststore. You can create the required files by starting the script [`share/ssl/init.ssh`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/share/ssl/init.ssh). The script will generate a customized `keystore.jks` / `keystore.jks.txt` and `truststore.jks` / `truststore.jks.txt`, which you can place into the `resources` folder of *Customer Support Tool* and *Staff Support Tool*.
