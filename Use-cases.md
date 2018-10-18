@@ -4,42 +4,43 @@ This page describes typical usage scenarios for the application.
 General notes
 =============
 
-We're assuming in the following examples, that an end user called *Alice* wants to make her screen available to a support staff called *Bob*. *Alice* only requires an installation of *Remote Support Tool*. *Bob* on the other side will have to make some preparations in order to make remote administration possible.
+We're assuming in the following examples, that an end user called *Alice* wants to make her screen available to a support staff called *Bob*. *Alice* only requires an installation of *Customer Support Tool*. *Bob* on the other side requires an installation of *Staff Support Tool* in order to make remote administration possible.
 
 
-Direct VNC connection
-=====================
+Direct support connection
+=========================
 
-![direct VNC connection](https://raw.githubusercontent.com/OpenIndex/RemoteSupportTool/master/misc/use-cases/vnc-unencrypted.png)
+![direct support connection](images/direct-connection.png)
 
-In this scenario *Alice* sends her desktop through an unencrypted VNC connection to *Bob*. 
+In this scenario *Alice* sends her desktop through a direct connection to *Bob*.
 
 
 Tasks for *Bob*
 ---------------
 
--  In case that *Bob* sits behind a router / NAT, he has to open the VNC port (5500) in his router / NAT and has to forward incoming traffic from this port to his local machine, where the VNC client is listening.
--  *Bob* has to start a [VNC client](VNC-clients) in listening mode.
--  *Bob* has to tell *Alice* his public IP address and the port number to access his VNC client.
+-   In case that *Bob* sits behind a router / NAT, he has to open the configured port (5900 by default) in his router / NAT and has to forward incoming traffic from this port to his local machine, where the VNC client is listening.
+-   *Bob* has to launch the *Staff Support Tool* and press the `Start` button.
+-   *Bob* has to tell *Alice* his public IP address and the port number to access his machine.
 
 
 Tasks for *Alice*
 -----------------
 
--  *Alice* enters *Bob*'s IP address and port number into her *Remote Support Tool* and clicks `Connect`.
+-   *Alice* enters *Bob*'s IP address and port number into her *Customer Support Tool* and clicks `Connect`.
 
 
 Advantages
 ----------
 
--  best possible performance - because there is no overhead for encryption / decryption
+-   best possible performance
+-   SSL encryption can be enabled. *Bob* has to tell *Alice* to enable the SSL option in her *Customer Support Tool* in this case.
 
 
 Disadvantages
 -------------
 
--  VNC traffic is transferred unencrypted. This method should not be used when communicating over the internet.
--  *Bob* has to open a port in the firewall of his router / NAT, what can be a security risk.
+-   *Bob* has to open a port in the firewall of his router / NAT, what can be a security risk.
+-   *Bob* has to obtain his current IP address and needs to tell it to *Alice*, what makes the initiation of the support connection a bit trickier.
 
 
 VNC connection through SSH tunnel
@@ -53,7 +54,7 @@ In this scenario *Alice* sends her screen through a secure connection (SSH tunne
 Tasks for *Bob*
 ---------------
 
--  *Bob* has to install a SSH daemon on his machine. 
+-  *Bob* has to install a SSH daemon on his machine.
 -  *Bob* should create a separate user account, that is used for authentication via SSH on his machine. Authentication may be realized with password or public / private key.
 -  In case that *Bob* sits behind a router / NAT, he has to open the SSH port (22) in his router / NAT and has to forward incoming traffic from this port to his local machine, where the SSH daemon is listening.
 -  *Bob* has to start a [VNC client](VNC-clients) in listening mode.
@@ -99,7 +100,7 @@ In this scenario *Alice* sends her screen through a secure connection (SSH tunne
 Tasks for *Bob*
 ---------------
 
--  *Bob* has to install a SSH daemon on his machine. 
+-  *Bob* has to install a SSH daemon on his machine.
 -  *Bob* should create a separate user account, that is used for authentication via SSH on his machine. Authentication may be realized with password or public / private key.
 -  *Bob* has to open a reverse SSH tunnel to the gateway server - e.g.
 
