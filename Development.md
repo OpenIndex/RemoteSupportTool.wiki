@@ -136,7 +136,7 @@ After you've joined the *Apple Developer Program* you can register the applicati
 
 You might also want change the values for `CFBundleName` and `CFBundleDisplayName` in the `Info.plist` files.
 
-Afterwards edit [`release/codesign-mac.sh`]https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/codesign-mac.sh and place the name of your development certificate provided by *Apple* in the `KEY` variable, e.g.:
+Afterwards edit [`release/codesign-mac.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/codesign-mac.sh) and place the name of your development certificate provided by *Apple* in the `KEY` variable, e.g.:
 
 ```bash
 KEY="Developer ID Application: John Smith (1234567890)"
