@@ -4,7 +4,7 @@ This page describes how to customize the application for yourself.
 Customer Support Tool
 =====================
 
-Any customization of *Customer Support Tool* (besides the source code itself) can be done through the files in the [`Customer/src/main/resources/de/openindex/support/customer/resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources) directory.
+Any customization of *Customer Support Tool* (besides the source code itself) can be done through the files in the [`Customer/src/main/resources/de/openindex/support/customer/resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.0.0/Customer/src/main/resources/de/openindex/support/customer/resources) directory.
 
 The following screenshot shows an example for a branded *Customer Support Tool* with custom default settings, custom translations and a company logo on the sidebar:
 
@@ -14,7 +14,7 @@ The following screenshot shows an example for a branded *Customer Support Tool* 
 Application settings
 --------------------
 
-All application settings are stored in the [`application.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application.properties) file. You may provide customization for different languages e.g. by creating a [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application_de.properties) file (for German language). If a value in [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application_de.properties) is not present, the program will use the default value from [`application.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application.properties).
+All application settings are stored in the [`application.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Customer/src/main/resources/de/openindex/support/customer/resources/application.properties) file. You may provide customization for different languages e.g. by creating a [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Customer/src/main/resources/de/openindex/support/customer/resources/application_de.properties) file (for German language). If a value in [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Customer/src/main/resources/de/openindex/support/customer/resources/application_de.properties) is not present, the program will use the default value from [`application.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Customer/src/main/resources/de/openindex/support/customer/resources/application.properties).
 
 | Key                 | Description                                                                                   |
 | ------------------- | --------------------------------------------------------------------------------------------- |
@@ -29,13 +29,13 @@ All application settings are stored in the [`application.properties`](https://gi
 | `default.port`      | default port number used in the application                                                   |
 | `default.ssl`       | enable / disable SSL encryption by default in the application                                 |
 
-Besides these there are certain settings starting with `i18n.`. These key may be used to provide translations of the application in other languages. See [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application_de.properties) as an example for a German translation.
+Besides these there are certain settings starting with `i18n.`. These key may be used to provide translations of the application in other languages. See [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Customer/src/main/resources/de/openindex/support/customer/resources/application_de.properties) as an example for a German translation.
 
 
 Application icon
 ----------------
 
-The application icon is loaded from [`application.png`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application.png) and might be replaced with your own customized icon.
+The application icon is loaded from [`application.png`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Customer/src/main/resources/de/openindex/support/customer/resources/application.png) and might be replaced with your own customized icon.
 
 
 Other icons
@@ -53,7 +53,7 @@ Images placed on the left side of the application windows are stored in the `sid
 Branding overlay to the sidebar
 -------------------------------
 
-If a file called `branding.png` is present in the [`resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources) directory, it is painted over the sidebar on the bottom. This image can be used to integrate a company logo into the application. The branding image should have the same width as the sidebar image itself.
+If a file called `branding.png` is present in the [`resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.0.0/Customer/src/main/resources/de/openindex/support/customer/resources) directory, it is painted over the sidebar on the bottom. This image can be used to integrate a company logo into the application. The branding image should have the same width as the sidebar image itself.
 
 According to the current language you might provide different branding images - e.g. a file called `branding_de.jpg` would be used, if the application is loaded in German language.
 
@@ -61,7 +61,7 @@ According to the current language you might provide different branding images - 
 About the application
 ---------------------
 
-The [`about.html`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/about.html) file contains the application information shown in the about dialog. You might translate the file into other languages and append the language code to the file name like [`about_de.html`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/about_de.html) for the German translation.
+The [`about.html`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Customer/src/main/resources/de/openindex/support/customer/resources/about.html) file contains the application information shown in the about dialog. You might translate the file into other languages and append the language code to the file name like [`about_de.html`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Customer/src/main/resources/de/openindex/support/customer/resources/about_de.html) for the German translation.
 
 The file can be formatted freely according to the [HTML 3.2 standard](http://www.htmlhelp.com/reference/wilbur/).
 
@@ -73,13 +73,13 @@ The application title and version numbers are automatically replaced in this fil
 Custom truststore
 -----------------
 
-The application provides its default SSL truststore in the [`truststore.jks`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/truststore.jks) file. The password to access the truststore is stored in the [`truststore.jks.txt`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/truststore.jks.txt) file. This truststore is used in conjunction with the custom keystore, that is integrated into *Staff Support Tool*.
+The application provides its default SSL truststore in the [`truststore.jks`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Customer/src/main/resources/de/openindex/support/customer/resources/truststore.jks) file. The password to access the truststore is stored in the [`truststore.jks.txt`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Customer/src/main/resources/de/openindex/support/customer/resources/truststore.jks.txt) file. This truststore is used in conjunction with the custom keystore, that is integrated into *Staff Support Tool*.
 
 
 Staff Support Tool
 ==================
 
-Any customization of *Staff Support Tool* (besides the source code itself) can be done through the files in the [`Staff/src/main/resources/de/openindex/support/staff/resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources) directory.
+Any customization of *Staff Support Tool* (besides the source code itself) can be done through the files in the [`Staff/src/main/resources/de/openindex/support/staff/resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.0.0/Staff/src/main/resources/de/openindex/support/staff/resources) directory.
 
 The following screenshot shows an example for a branded *Staff Support Tool* with a custom startup image:
 
@@ -89,7 +89,7 @@ The following screenshot shows an example for a branded *Staff Support Tool* wit
 Application settings
 --------------------
 
-All application settings are stored in the [`application.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Staff/src/main/resources/de/openindex/support/staff/resources/application.properties) file. You may provide customization for different languages e.g. by creating a [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Staff/src/main/resources/de/openindex/support/staff/resources/application_de.properties) file (for German language). If a value in [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Staff/src/main/resources/de/openindex/support/staff/resources/application_de.properties) is not present, the program will use the default value from [`application.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Staff/src/main/resources/de/openindex/support/staff/resources/application.properties).
+All application settings are stored in the [`application.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Staff/src/main/resources/de/openindex/support/staff/resources/application.properties) file. You may provide customization for different languages e.g. by creating a [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Staff/src/main/resources/de/openindex/support/staff/resources/application_de.properties) file (for German language). If a value in [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Staff/src/main/resources/de/openindex/support/staff/resources/application_de.properties) is not present, the program will use the default value from [`application.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Staff/src/main/resources/de/openindex/support/staff/resources/application.properties).
 
 | Key                     | Description                                                                                   |
 | ----------------------- | --------------------------------------------------------------------------------------------- |
@@ -117,7 +117,7 @@ Besides these there are certain settings starting with `i18n.`. These key may be
 Application icon
 ----------------
 
-The application icon is loaded from [`application.png`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Staff/src/main/resources/de/openindex/support/staff/resources/application.png) and might be replaced with your own customized icon.
+The application icon is loaded from [`application.png`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Staff/src/main/resources/de/openindex/support/staff/resources/application.png) and might be replaced with your own customized icon.
 
 
 Other icons
@@ -135,7 +135,7 @@ Images placed on the left side of the application windows are stored in the `sid
 Branding overlay to the sidebar
 -------------------------------
 
-If a file called `branding.png` is present in the [`resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources) directory, it is painted over the sidebar on the bottom. This image can be used to integrate a company logo into the application. The branding image should have the same width as the sidebar image itself.
+If a file called `branding.png` is present in the [`resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.0.0/Staff/src/main/resources/de/openindex/support/staff/resources) directory, it is painted over the sidebar on the bottom. This image can be used to integrate a company logo into the application. The branding image should have the same width as the sidebar image itself.
 
 According to the current language you might provide different branding images - e.g. a file called `branding_de.jpg` would be used, if the application is loaded in German language.
 
@@ -143,13 +143,13 @@ According to the current language you might provide different branding images - 
 Custom startup image
 --------------------
 
-If a file called `startup.png` is present in the [`resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Staff/src/main/resources/de/openindex/support/staff/resources) directory, it is painted over the black background on application startup. If this file is not present, the [`application.png`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Staff/src/main/resources/de/openindex/support/staff/resources/application.png) file is used instead.
+If a file called `startup.png` is present in the [`resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.0.0/Staff/src/main/resources/de/openindex/support/staff/resources) directory, it is painted over the black background on application startup. If this file is not present, the [`application.png`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Staff/src/main/resources/de/openindex/support/staff/resources/application.png) file is used instead.
 
 
 About the application
 ---------------------
 
-The [`about.html`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Staff/src/main/resources/de/openindex/support/staff/resources/about.html) file contains the application information shown in the about dialog. You might translate the file into other languages and append the language code to the file name like [`about_de.html`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Staff/src/main/resources/de/openindex/support/staff/resources/about_de.html) for the German translation.
+The [`about.html`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Staff/src/main/resources/de/openindex/support/staff/resources/about.html) file contains the application information shown in the about dialog. You might translate the file into other languages and append the language code to the file name like [`about_de.html`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Staff/src/main/resources/de/openindex/support/staff/resources/about_de.html) for the German translation.
 
 The file can be formatted freely according to the [HTML 3.2 standard](http://www.htmlhelp.com/reference/wilbur/).
 
@@ -161,10 +161,10 @@ The application title and version numbers are automatically replaced in this fil
 Custom keystore
 ---------------
 
-The application provides its default SSL keystore in the [`keystore.jks`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Staff/src/main/resources/de/openindex/support/staff/resources/keystore.jks) file. The password to access the keystore is stored in the [`keystore.jks.txt`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Staff/src/main/resources/de/openindex/support/staff/resources/keystore.jks.txt) file. This keystore is used in conjunction with the custom truststore, that is integrated into *Customer Support Tool*.
+The application provides its default SSL keystore in the [`keystore.jks`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Staff/src/main/resources/de/openindex/support/staff/resources/keystore.jks) file. The password to access the keystore is stored in the [`keystore.jks.txt`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/Staff/src/main/resources/de/openindex/support/staff/resources/keystore.jks.txt) file. This keystore is used in conjunction with the custom truststore, that is integrated into *Customer Support Tool*.
 
 
 Customize keystore & truststore for SSL encryption
 ==================================================
 
-If you like to provide a customized application bundle, it is strongly recommended to generate your own keystore & truststore. You can create the required files by starting the script [`share/ssl/init.ssh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/share/ssl/init.ssh). The script will generate a customized `keystore.jks` / `keystore.jks.txt` and `truststore.jks` / `truststore.jks.txt`, which you can place into the `resources` folder of *Customer Support Tool* and *Staff Support Tool*.
+If you like to provide a customized application bundle, it is strongly recommended to generate your own keystore & truststore. You can create the required files by starting the script [`share/ssl/init.ssh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/share/ssl/init.ssh). The script will generate a customized `keystore.jks` / `keystore.jks.txt` and `truststore.jks` / `truststore.jks.txt`, which you can place into the `resources` folder of *Customer Support Tool* and *Staff Support Tool*.
