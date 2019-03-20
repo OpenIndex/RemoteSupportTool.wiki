@@ -1,4 +1,4 @@
-The authors of this application provide professional support for *Remote Support Tool*:
+The authors of *Remote Support Tool* provide professional support for different use cases - e.g.:
 
 -   You like to use the software for your company but don't want to bother with technical details?
 -   You like to provide a branded version of the application to your customers?
