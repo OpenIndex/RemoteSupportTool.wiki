@@ -18,15 +18,15 @@ In this scenario *Alice* sends her desktop through a direct connection to *Bob*.
 Tasks for *Bob*
 ---------------
 
--   In case that *Bob* sits behind a router / NAT, he has to open the configured port (5900 by default) in his router / NAT and has to forward incoming traffic from this port to his local machine, where the VNC client is listening.
--   *Bob* has to launch the *Staff Support Tool* and press the `Start` button.
+-   In case that *Bob* sits behind a router / NAT, he has to open the configured port (`5900` by default) in his router / NAT and has to forward incoming traffic from this port to his local machine, where the VNC client is listening.
+-   *Bob* has to launch the *Staff Support Tool* and press the **"Start"** button.
 -   *Bob* has to tell *Alice* his public IP address and the port number to access his machine.
 
 
 Tasks for *Alice*
 -----------------
 
--   *Alice* enters *Bob*'s IP address and port number into her *Customer Support Tool* and clicks `Connect`.
+-   *Alice* enters *Bob*'s IP address and port number into her *Customer Support Tool* and clicks **"Connect"**.
 
 
 Advantages
@@ -86,14 +86,14 @@ remote port forwarding is **not properly configured**.
 Tasks for *Bob*
 ---------------
 
--   *Bob* has to launch the *Staff Support Tool*, enable the `SSH tunneling` option, enter the required SSH settings and press the `Start` button.
+-   *Bob* has to launch the *Staff Support Tool*, enable the **"SSH tunneling"** option, enter the required SSH settings and press the **"Start"** button.
 -   *Bob* has to tell *Alice* the IP address / hostname of the SSH server and the remote port number.
 
 
 Tasks for *Alice*
 -----------------
 
--   *Alice* enters the hostname / IP address of the SSH server and remote port number into her *Customer Support Tool* and clicks `Connect`.
+-   *Alice* enters the hostname / IP address of the SSH server and remote port number into her *Customer Support Tool* and clicks **"Connect"**.
 
 
 Advantages
