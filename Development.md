@@ -4,9 +4,9 @@ This page describes how to work with the source code and how to build the applic
 Requirements
 ============
 
-In order to build the application for yourself you need *OpenJDK 10*, which is provided by [*AdoptOpenJDK*](https://adoptopenjdk.net/) and [*Azul Systems*](https://www.azul.com/downloads/zulu/).
+In order to build the application for yourself you need *OpenJDK 11*, which is provided by [*BellSoft*](https://www.bell-sw.com/), [*AdoptOpenJDK*](https://adoptopenjdk.net/) and [*Azul Systems*](https://www.azul.com/downloads/zulu/).
 
-Besides this it is recommended to use an IDE, that supports *Java 10*. A project for [*IntelliJ IDEA*](https://www.jetbrains.com/idea/) is provided in the project repository but an import into *Netbeans* and *Eclipse* should also be possible.
+Besides this it is recommended to use an IDE, that supports *Java 11*. A project for [*IntelliJ IDEA*](https://www.jetbrains.com/idea/) is provided in the project repository but an import into *Netbeans* and *Eclipse* should also be possible.
 
 In case you don't use an IDE, you also need to install [*Apache Maven*](https://maven.apache.org/). Most IDE's already provide *Apache Maven*. Therefore a separate installation is not strictly necessary.
 
@@ -23,14 +23,14 @@ macOS
 You should be able to compile the application on *macOS* systems. But in order to create an application bundle (that contains the *OpenJDK* runtime environment)
 
 -   for *Linux* systems, you'll need to install [*makeself*](https://makeself.io/) on your system.
--   for *Windows* systems, you'll need to install [*p7zip*](https://www.7-zip.org/) on your system.
+-   for *Windows* systems, you'll need to install [*p7zip*](https://www.7-zip.org/) on your system. [*Wine*](https://www.winehq.org/) is an optional requirement in order to automatically customize EXE application bundles (icons and other resources).
 
-If you like to sign the compiled JAR files, you also need [*GnuPG*](https://www.gnupg.org/).
+If you like to sign the compiled JAR files during deployment, you also need [*GnuPG*](https://www.gnupg.org/).
 
-The dependencies are available through [*Homebrew*](https://brew.sh/) (see formulas for [*p7zip*](https://formulae.brew.sh/formula/p7zip), [*makeself*](https://formulae.brew.sh/formula/makeself), [*gnupg*](https://formulae.brew.sh/formula/gnupg) and [*maven*](https://formulae.brew.sh/formula/maven)). They can be installed via:
+The dependencies are available through [*Homebrew*](https://brew.sh/) (see formulas for [*p7zip*](https://formulae.brew.sh/formula/p7zip), [*makeself*](https://formulae.brew.sh/formula/makeself), [*gnupg*](https://formulae.brew.sh/formula/gnupg), [*maven*](https://formulae.brew.sh/formula/maven)) and [*wine*](https://formulae.brew.sh/formula/wine). They can be installed via:
 
 ```bash
-brew install p7zip makeself gnupg maven
+brew install p7zip makeself gnupg maven wine
 ```
 
 Linux
@@ -39,29 +39,31 @@ Linux
 You should be able to compile the application on *Linux* systems. But in order to create an application bundle (that contains the *OpenJDK* runtime environment) you should install the following packages from your distribution:
 
 -   Creating application bundles for *Linux* systems requires [*makeself*](https://makeself.io/).
--   Creating application bundles for *Windows* systems requires [*p7zip*](https://www.7-zip.org/).
+-   Creating application bundles for *Windows* systems requires [*p7zip*](https://www.7-zip.org/). [*Wine*](https://www.winehq.org/) is an optional requirement in order to automatically customize EXE application bundles (icons and other resources).
 
-If you like to sign the compiled JAR files, you also need [*GnuPG*](https://www.gnupg.org/).
+If you like to sign the compiled JAR files during deployment, you also need [*GnuPG*](https://www.gnupg.org/).
 
-The dependencies should be packages by your *Linux* distribution - e.g. on *Debian* / *Ubuntu* you can install them via:
+Your *Linux* distribution should provide packages for these dependencies - e.g. on *Debian* / *Ubuntu* you can install them via:
 
 ```bash
-apt-get install makeself p7zip gnupg maven
+apt install makeself p7zip gnupg maven wine
 ```
 
 
 Obtain OpenJDK for cross platform bundling
 ------------------------------------------
 
-In order to create cross platform application bundles we need to obtain *OpenJDK* for each supported target platform. Unfortunately there is no easy solution available for this task yet. Therefore we've added some bash scripts in the folder [`release/share/openjdk`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.0.0/release/share/openjdk).
+In order to create cross platform application bundles we need to obtain *OpenJDK* for each supported target platform. Unfortunately there is no easy solution available for this task yet. Therefore we've added some bash scripts in the folder [`release/src/openjdk`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.1.0/release/src/openjdk).
 
--   [`init-linux32.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/release/share/openjdk/init-linux32.sh) downloads *OpenJDK* for *Linux* i686 and creates a *OpenJDK* runtime environment in the `release/share/openjdk/runtime/linux32` folder
--   [`init-linux64.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/release/share/openjdk/init-linux64.sh) downloads *OpenJDK* for *Linux* x86_64 and creates a *OpenJDK* runtime environment in the `release/share/openjdk/runtime/linux64` folder
--   [`init-mac64.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/release/share/openjdk/init-mac64.sh) downloads *OpenJDK* for *macOS* and creates a *OpenJDK* runtime environment in the `release/share/openjdk/runtime/mac64` folder
--   [`init-windows32.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/release/share/openjdk/init-windows32.sh) downloads *OpenJDK* for *Windows* 32bit and creates a *OpenJDK* runtime environment in the `release/share/openjdk/runtime/windows32` folder
--   [`init-windows64.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/release/share/openjdk/init-windows64.sh) downloads *OpenJDK* for *Windows* 64bit and creates a *OpenJDK* runtime environment in the `release/share/openjdk/runtime/windows64` folder
+-   [`init-linux-x86.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.0/release/src/openjdk/init-linux-x86.sh) downloads *OpenJDK* for *Linux* i686 and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/linux-x86` folder
+-   [`init-linux-x86-64.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.0/release/src/openjdk/init-linux-x86-64.sh) downloads *OpenJDK* for *Linux* x86_64 and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/linux-x86-64` folder
+-   [`init-macos-x86-64.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.0/release/src/openjdk/init-macos-x86-64.sh) downloads *OpenJDK* for *macOS* and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/macos-x86-64` folder
+-   [`init-windows-x86.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.0/release/src/openjdk/init-windows-x86.sh) downloads *OpenJDK* for *Windows* 32bit and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/windows-x86` folder
+-   [`init-windows-x86-64.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.0/release/src/openjdk/init-windows-x86-64.sh) downloads *OpenJDK* for *Windows* 64bit and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/windows-x86-64` folder
 
-These scripts only have to be executed once for each target platform. The created *OpenJDK* runtime environments in the `release/share/openjdk/runtime` folder are used for future packaging.
+These scripts only have to be executed once for each target platform. The created *OpenJDK* runtime environments in the `release/src/openjdk/runtime` folder are used for packaging during the release process.
+
+You might run all these init scripts at once by executing the [`openjdk-init.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.0/release/openjdk-init.sh) script.
 
 
 Development Tasks
@@ -77,40 +79,27 @@ In order to clean up the whole project folder you might start `mvn-clean.sh` or 
 Compilation
 -----------
 
-In order to compile the application you might start `mvn-install.sh` or enter `mvn clean install` on the command line root folder of the repository. IDE's like *IntelliJ IDEA*, *Netbeans* or *Eclipse* should also provide additional ways to execute this task.
+In order to compile the application you might start `mvn-install.sh` or enter `mvn clean install` on the command line from the root folder of the repository. IDE's like *IntelliJ IDEA*, *Netbeans* or *Eclipse* should also provide additional ways to execute this task.
 
 Compiled JAR files and all dependencies are written into the `release/target/modules` folder.
 
 
-Prepare for release
+Prepare the release
 -------------------
 
-In order to prepare the application for release you might start `mvn-release.sh` or enter `mvn -Popenindex-release clean install` on the command line from the root folder of the repository. IDE's like *IntelliJ IDEA*, *Netbeans* or *Eclipse* should also provide additional ways to execute this task.
+In order to prepare the application for release you might start `mvn-release.sh` or enter `mvn -Prelease clean install` on the command line from the root folder of the repository. IDE's like *IntelliJ IDEA*, *Netbeans* or *Eclipse* should also provide additional ways to execute this task.
 
-By default *Maven* tries to sign the created JAR files. To make this work, you need to install *GnuPG*, create a keypair and register its name in *Maven*'s `settings.xml`:
-
-```xml
-  <profiles>
-    <profile>
-      <id>openindex-release</id>
-      <properties>
-        <gpg.keyname>0x12345678</gpg.keyname>
-      </properties>
-    </profile>
-  </profiles>
-```
-
-Alternatively you can disable JAR signing by setting the property `<gpg.skip>true</gpg.skip>` in the project's [`pom.xml`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/pom.xml).
+This will assemble the applications for different target platforms in the `release/target/Customer` and `release/target/Staff` folder.
 
 
 Create application bundles
 --------------------------
 
-After the release was prepared, you can create the application bundles for the different target platforms by executing these scripts in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.0.0/release) folder:
+After the release was prepared you can create the application bundles for the different target platforms by executing the followng scripts in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.1.0/release) folder:
 
--   [`bundle-linux.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/release/bundle-linux.sh) creates the application bundles for *Linux* i686 & x86_64 in the `release/target` folder
--   [`bundle-mac.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/release/bundle-mac.sh) creates the application bundles for *macOS* in the `release/target` folder
--   [`bundle-windows.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/release/bundle-windows.sh) creates the application bundles for *Windows* 32bit & 64bit in the `release/target` folder
+-   [`bundle-linux.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.0/release/bundle-linux.sh) creates the application bundles for *Linux* i686 & x86_64 in the `release/target` folder
+-   [`bundle-macos.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.0/release/bundle-macos.sh) creates the application bundles for *macOS* in the `release/target` folder
+-   [`bundle-windows.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.0/release/bundle-windows.sh) creates the application bundles for *Windows* 32bit & 64bit in the `release/target` folder
 
 
 Sign application bundle for macOS
@@ -120,14 +109,14 @@ In order to make the application easily startable for your customers on *macOS*,
 
 After you've joined the *Apple Developer Program* you can register the application under a certain identifier - e.g. `com.mycompany.support.*`. Put this identifier into the application bundle:
 
--   Edit [`release/src/macos/Customer.app/Contents/Info.plist`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/release/src/macos/Customer.app/Contents/Info.plist) and enter your identifier into
+-   Edit [`release/src/macos/Customer.app/Contents/Info.plist`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.0/release/src/macos/Customer.app/Contents/Info.plist) and enter your identifier into
 
     ```xml
     <key>CFBundleIdentifier</key>
     <string>com.mycompany.support.customer</string>
     ```
 
--   Edit [`release/src/macos/Staff.app/Contents/Info.plist`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/release/src/macos/Staff.app/Contents/Info.plist) and enter your identifier into
+-   Edit [`release/src/macos/Staff.app/Contents/Info.plist`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.0/release/src/macos/Staff.app/Contents/Info.plist) and enter your identifier into
 
     ```xml
     <key>CFBundleIdentifier</key>
@@ -136,14 +125,14 @@ After you've joined the *Apple Developer Program* you can register the applicati
 
 You might also want change the values for `CFBundleName` and `CFBundleDisplayName` in the `Info.plist` files.
 
-Afterwards edit [`release/codesign-mac.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/release/codesign-mac.sh) and place the name of your development certificate provided by *Apple* in the `KEY` variable, e.g.:
+Afterwards edit the [`codesign-macos.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.0/release/codesign-macos.sh) script and place the name of your development certificate provided by *Apple* in the `KEY` variable, e.g.:
 
 ```bash
 KEY="Developer ID Application: John Smith (1234567890)"
 ```
 
-You can obtain the name of the certificate from the [*Keychain Access utility*](https://support.apple.com/guide/keychain-access/what-is-keychain-access-kyca1083/mac) (*Applications* -> *Utilities*).
+You can obtain the name of the certificate from the [*Keychain Access utility*](https://support.apple.com/guide/keychain-access/what-is-keychain-access-kyca1083/mac) (in **"Applications → Utilities"**).
 
-After preparing the application for release and launching [`release/bundle-mac.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/release/bundle-mac.sh) you can sign the *macOS* application bundles via [`release/codesign-mac.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.0.0/release/codesign-mac.sh). The signed application bundles are stored into the `release/signed` folder.
+After preparing the application for release and launching [`bundle-macos.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.0/release/bundle-macos.sh) you can sign the *macOS* application bundles via [`codesign-macos.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.0/release/codesign-macos.sh). The signed application bundles are stored into the `release/signed` folder.
 
 **Notice:** Signing the application for *macOS* requires a *macOS* system. As far as we know you can't do code signing from other operating systems.
