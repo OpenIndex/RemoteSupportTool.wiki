@@ -46,7 +46,7 @@ If you like to sign the compiled JAR files during deployment, you also need [*Gn
 Your *Linux* distribution should provide packages for these dependencies - e.g. on *Debian* / *Ubuntu* you can install them via:
 
 ```bash
-apt install makeself p7zip gnupg maven wine
+apt install makeself p7zip-full gnupg maven wine
 ```
 
 
