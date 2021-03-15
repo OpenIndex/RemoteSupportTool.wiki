@@ -16,18 +16,20 @@ Application settings
 
 All application settings are stored in the [`application.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application.properties) file. You may provide customization for different languages e.g. by creating a [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application_de.properties) file (for German language). If a value in [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application_de.properties) is not present, the program will use the default value from [`application.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application.properties).
 
-| Key                 | Description                                                                                   |
-| ------------------- | --------------------------------------------------------------------------------------------- |
-| `name`              | internal name of the application; used to create the work directory in users home directory   |
-| `title`             | readable title of the application                                                             |
-| `version`           | version number of the application; automatically replaced during the build process            |
-| `website.author`    | website of the author / company; used in the about dialog                                     |
-| `website.source`    | website of the source code; used in the about dialog                                          |
-| `permanentOptions`  | permanently save and load application settings in users home directory                        |
-| `customTrustStore`  | allow the user to place its own truststore into his home directory                            |
-| `default.host`      | default hostname used in the application                                                      |
-| `default.port`      | default port number used in the application                                                   |
-| `default.ssl`       | enable / disable SSL encryption by default in the application                                 |
+| Key                          | Description                                                                                   |
+| ---------------------------- | --------------------------------------------------------------------------------------------- |
+| `name`                       | internal name of the application; used to create the work directory in users home directory   |
+| `title`                      | readable title of the application                                                             |
+| `version`                    | version number of the application; automatically replaced during the build process            |
+| `website.author`             | website of the author / company; used in the about dialog                                     |
+| `website.source`             | website of the source code; used in the about dialog                                          |
+| `connectionSettingsVisible`  | hide connection settings by default on application startup (host, port & SSL)                 |
+| `connectionSettingsEditable` | allow the customer the change the connection settings (host, port & SSL)                      |
+| `permanentOptions`           | permanently save and load application settings in users home directory                        |
+| `customTrustStore`           | allow the user to place its own truststore into his home directory                            |
+| `default.host`               | default hostname used in the application                                                      |
+| `default.port`               | default port number used in the application                                                   |
+| `default.ssl`                | enable / disable SSL encryption by default in the application                                 |
 
 Besides these there are certain settings starting with `i18n.`. These key may be used to provide translations of the application in other languages. See [`application_de.properties`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/Customer/src/main/resources/de/openindex/support/customer/resources/application_de.properties) as an example for a German translation.
 
