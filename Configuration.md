@@ -49,7 +49,7 @@ Other icons used by the application are stored in the `icon_*.png` files within 
 Sidebar images
 --------------
 
-Images placed on the left side of the application windows are stored in the `sidebar_*.png` files within the [`resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources) directory. These might be replaced by your own customized images. The width of the sidebar in the application windows is automatically calculated from the image width.
+Images placed on the left side of the application windows are stored in `sidebar.png` and `sidebar_*.png` within the [`resources`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/Customer/src/main/resources/de/openindex/support/customer/resources) directory. These might be replaced by your own customized images. The width of the sidebar in the application windows is automatically calculated from the image width.
 
 
 Branding overlay to the sidebar
