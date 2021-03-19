@@ -95,7 +95,7 @@ This will assemble the applications for different target platforms in the `relea
 Create application bundles
 --------------------------
 
-Check the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.1.2/release) folder for a file called `.env`, which should contain certain environment variables for creating, signing and notarizing application bundles. If this file does not exist, create a copy of `.env.example` and place your settings into the copied file.
+Check the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.1.2/release) folder for a file called `.env`, which should contain certain environment variables for creating, signing and notarizing application bundles. If this file does not exist, create a copy of [`.env.example`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/.env.example) and place your settings into the copied file.
 
 After the release was prepared you can create the application bundles for the different target platforms by executing the following scripts in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.1.2/release) folder:
 
@@ -127,7 +127,7 @@ After you've joined the *Apple Developer Program* you can register the applicati
 
 You might also want change the values for `CFBundleName` and `CFBundleDisplayName` in the `Info.plist` files.
 
-Afterwards edit the `.env` in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.1.2/release) folder (or create a copy of `.env.example`) and place the name of your development certificate provided by *Apple* in the `APPLE_CODESIGN_KEY` variable, e.g.:
+Afterwards edit the `.env` in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.1.2/release) folder (or create a copy of [`.env.example`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/.env.example)) and place the name of your development certificate provided by *Apple* in the `APPLE_CODESIGN_KEY` variable, e.g.:
 
 ```bash
 APPLE_CODESIGN_KEY="Developer ID Application: John Smith (1234567890)"
@@ -150,7 +150,7 @@ The notarization process is necessary for recent macOS version (starting with Bi
 
 Follow these steps in order to notarize your custom application build:
 
--   In the first step edit the `.env` in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/release) folder (or create a copy of `.env.example`) and change the following variables:
+-   In the first step edit the `.env` in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.1.2/release) folder (or create a copy of [`.env.example`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/.env.example)) and change the following variables:
 
     ```bash
     APPLE_DEVELOPER_MAIL="your-apple-id@yourcompany.com"
@@ -159,8 +159,8 @@ Follow these steps in order to notarize your custom application build:
 
     **Notice:** Apple requires the use of an application specific password - your global Apple-ID does not work. Therefore you need to login at <https://appleid.apple.com/> and create an application specific password for use as `APPLE_DEVELOPER_PASSWORD`.
 
--   In the second step start `notarize-macos-upload.sh` to upload your previously created signed application bundle in the `release/signed` folder. The script will automatically detect available application bundles and gives you a choice.
+-   In the second step start [`notarize-macos-upload.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/notarize-macos-upload.sh) to upload your previously created signed application bundle in the `release/signed` folder. The script will automatically detect available application bundles and gives you a choice.
 
--   After the upload has finished, you need to wait for some minutes until the uploaded application bundle was approved by Apple. You should receive an email at your `APPLE_DEVELOPER_MAIL` address. Alternatively you can execute `notarize-macos-verify.sh` to check the current state of verification.
+-   After the upload has finished, you need to wait for some minutes until the uploaded application bundle was approved by Apple. You should receive an email at your `APPLE_DEVELOPER_MAIL` address. Alternatively you can execute [`notarize-macos-verify.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/notarize-macos-verify.sh) to check the current state of verification.
 
--   If the application bundle was approved by Apple, you can finally execute `notarize-macos-finish.sh`. Once again this script lets you choose, which signed application bundle within `release/signed` is ready for finalization. The script will create the finally notarized application bundle for release within the `release/notarized` folder.
+-   If the application bundle was approved by Apple, you can finally execute [`notarize-macos-finish.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/notarize-macos-finish.sh). Once again this script lets you choose, which signed application bundle within `release/signed` is ready for finalization. The script will create the finally notarized application bundle for release within the `release/notarized` folder.
