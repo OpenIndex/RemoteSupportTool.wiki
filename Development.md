@@ -148,6 +148,8 @@ The notarization process is necessary for recent macOS version (starting with Bi
 -   [How to notarize your software on macOS](https://successfulsoftware.net/2018/11/16/how-to-notarize-your-software-on-macos/)
 -   [Customizing the Notarization Workflow](https://developer.apple.com/documentation/xcode/notarizing_macos_software_before_distribution/customizing_the_notarization_workflow)
 
+Follow these steps in order to notarize your custom application build:
+
 -   In the first step edit the `.env` in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/release) folder (or create a copy of `.env.example`) and change the following variables:
 
     ```bash
@@ -155,7 +157,7 @@ The notarization process is necessary for recent macOS version (starting with Bi
     APPLE_DEVELOPER_PASSWORD="your-password"
     ```
 
-    Apple requires the use of an application specific password - your global Apple-ID does not work. Therefore you need to login at <https://appleid.apple.com/> and create an application specific password for use as `APPLE_DEVELOPER_PASSWORD`.
+    **Notice:** Apple requires the use of an application specific password - your global Apple-ID does not work. Therefore you need to login at <https://appleid.apple.com/> and create an application specific password for use as `APPLE_DEVELOPER_PASSWORD`.
 
 -   In the second step start `notarize-macos-upload.sh` to upload your previously created signed application bundle in the `release/signed` folder. The script will automatically detect available application bundles and gives you a choice.
 
