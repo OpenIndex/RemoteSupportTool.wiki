@@ -95,7 +95,9 @@ This will assemble the applications for different target platforms in the `relea
 Create application bundles
 --------------------------
 
-After the release was prepared you can create the application bundles for the different target platforms by executing the followng scripts in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/release) folder:
+Check the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/release) folder for a file called `.env`, which should contain certain environment variables for creating, signing and notarizing application bundles. If this file does not exist, create a copy of `.env.example` and place your settings into the copied file.
+
+After the release was prepared you can create the application bundles for the different target platforms by executing the following scripts in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/release) folder:
 
 -   [`bundle-linux.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/bundle-linux.sh) creates the application bundles for *Linux* i686 & x86_64 in the `release/target` folder
 -   [`bundle-macos.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/bundle-macos.sh) creates the application bundles for *macOS* in the `release/target` folder
@@ -123,12 +125,10 @@ After you've joined the *Apple Developer Program* you can register the applicati
     <string>com.mycompany.support.staff</string>
     ```
 
-You might also want change the values for `CFBundleName` and `CFBundleDisplayName` in the `Info.plist` files.
-
-Afterwards edit the [`codesign-macos.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/codesign-macos.sh) script and place the name of your development certificate provided by *Apple* in the `KEY` variable, e.g.:
+Afterwards edit the `.env` in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/release) folder (or create a copy of `.env.example`) and place the name of your development certificate provided by *Apple* in the `APPLE_CODESIGN_KEY` variable, e.g.:
 
 ```bash
-KEY="Developer ID Application: John Smith (1234567890)"
+APPLE_CODESIGN_KEY="Developer ID Application: John Smith (1234567890)"
 ```
 
 You can obtain the name of the certificate from the [*Keychain Access utility*](https://support.apple.com/guide/keychain-access/what-is-keychain-access-kyca1083/mac) (in **"Applications → Utilities"**).
@@ -136,3 +136,27 @@ You can obtain the name of the certificate from the [*Keychain Access utility*](
 After preparing the application for release and launching [`bundle-macos.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/bundle-macos.sh) you can sign the *macOS* application bundles via [`codesign-macos.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/codesign-macos.sh). The signed application bundles are stored into the `release/signed` folder.
 
 **Notice:** Signing the application for *macOS* requires a *macOS* system. As far as we know you can't do code signing from other operating systems.
+
+
+Notarizing application bundle for macOS
+---------------------------------------
+
+The notarization process is necessary for recent macOS version (starting with Big Sur), if you're providing your application outside of the AppStore. You can find further information at:
+
+-   [How to notarize your software on macOS](https://successfulsoftware.net/2018/11/16/how-to-notarize-your-software-on-macos/)
+-   [Customizing the Notarization Workflow](https://developer.apple.com/documentation/xcode/notarizing_macos_software_before_distribution/customizing_the_notarization_workflow)
+
+-   In the first step edit the `.env` in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/release) folder (or create a copy of `.env.example`) and change the following variables:
+
+    ```bash
+    APPLE_DEVELOPER_MAIL="your-apple-id@yourcompany.com"
+    APPLE_DEVELOPER_PASSWORD="your-password"
+    ```
+
+    Apple requires the use of an application specific password - your global Apple-ID does not work. Therefore you need to login at <https://appleid.apple.com/> and create an application specific password for use as `APPLE_DEVELOPER_PASSWORD`.
+
+-   In the second step start `notarize-macos-upload.sh` to upload your previously created signed application bundle in the `release/signed` folder. The script will automatically detect available application bundles and gives you a choice.
+
+-   After the upload has finished, you need to wait for some minutes until the uploaded application bundle was approved by Apple. You should receive an email at your `APPLE_DEVELOPER_MAIL` address. Alternatively you can execute `notarize-macos-verify.sh` to check the current state of verification.
+
+-   If the application bundle was approved by Apple, you can finally execute `notarize-macos-finish.sh`. Once again this script lets you choose, which signed application bundle within `release/signed` can be finalized for release. The script will create the finally notarized application bundle for release within the `release/notarized` folder.
