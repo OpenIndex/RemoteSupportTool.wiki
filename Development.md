@@ -53,17 +53,17 @@ apt install makeself p7zip-full gnupg maven wine
 Obtain OpenJDK for cross platform bundling
 ------------------------------------------
 
-In order to create cross platform application bundles we need to obtain *OpenJDK* for each supported target platform. Unfortunately there is no easy solution available for this task yet. Therefore we've added some bash scripts in the folder [`release/src/openjdk`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/release/src/openjdk).
+In order to create cross platform application bundles we need to obtain *OpenJDK* for each supported target platform. Unfortunately there is no easy solution available for this task yet. Therefore we've added some bash scripts in the folder [`release/src/openjdk`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.1.2/release/src/openjdk).
 
--   [`init-linux-x86.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/src/openjdk/init-linux-x86.sh) downloads *OpenJDK* for *Linux* i686 and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/linux-x86` folder
--   [`init-linux-x86-64.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/src/openjdk/init-linux-x86-64.sh) downloads *OpenJDK* for *Linux* x86_64 and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/linux-x86-64` folder
--   [`init-macos-x86-64.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/src/openjdk/init-macos-x86-64.sh) downloads *OpenJDK* for *macOS* and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/macos-x86-64` folder
--   [`init-windows-x86.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/src/openjdk/init-windows-x86.sh) downloads *OpenJDK* for *Windows* 32bit and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/windows-x86` folder
--   [`init-windows-x86-64.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/src/openjdk/init-windows-x86-64.sh) downloads *OpenJDK* for *Windows* 64bit and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/windows-x86-64` folder
+-   [`init-linux-x86.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/src/openjdk/init-linux-x86.sh) downloads *OpenJDK* for *Linux* i686 and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/linux-x86` folder
+-   [`init-linux-x86-64.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/src/openjdk/init-linux-x86-64.sh) downloads *OpenJDK* for *Linux* x86_64 and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/linux-x86-64` folder
+-   [`init-macos-x86-64.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/src/openjdk/init-macos-x86-64.sh) downloads *OpenJDK* for *macOS* and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/macos-x86-64` folder
+-   [`init-windows-x86.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/src/openjdk/init-windows-x86.sh) downloads *OpenJDK* for *Windows* 32bit and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/windows-x86` folder
+-   [`init-windows-x86-64.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/src/openjdk/init-windows-x86-64.sh) downloads *OpenJDK* for *Windows* 64bit and creates a *OpenJDK* runtime environment in the `release/src/openjdk/runtime/windows-x86-64` folder
 
 These scripts only have to be executed once for each target platform. The created *OpenJDK* runtime environments in the `release/src/openjdk/runtime` folder are used for packaging during the release process.
 
-You might run all these init scripts at once by executing the [`openjdk-init.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/openjdk-init.sh) script.
+You might run all these init scripts at once by executing the [`openjdk-init.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/openjdk-init.sh) script.
 
 
 Development Tasks
@@ -95,13 +95,13 @@ This will assemble the applications for different target platforms in the `relea
 Create application bundles
 --------------------------
 
-Check the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/release) folder for a file called `.env`, which should contain certain environment variables for creating, signing and notarizing application bundles. If this file does not exist, create a copy of `.env.example` and place your settings into the copied file.
+Check the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.1.2/release) folder for a file called `.env`, which should contain certain environment variables for creating, signing and notarizing application bundles. If this file does not exist, create a copy of [`.env.example`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/.env.example) and place your settings into the copied file.
 
-After the release was prepared you can create the application bundles for the different target platforms by executing the following scripts in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/release) folder:
+After the release was prepared you can create the application bundles for the different target platforms by executing the following scripts in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.1.2/release) folder:
 
--   [`bundle-linux.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/bundle-linux.sh) creates the application bundles for *Linux* i686 & x86_64 in the `release/target` folder
--   [`bundle-macos.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/bundle-macos.sh) creates the application bundles for *macOS* in the `release/target` folder
--   [`bundle-windows.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/bundle-windows.sh) creates the application bundles for *Windows* 32bit & 64bit in the `release/target` folder
+-   [`bundle-linux.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/bundle-linux.sh) creates the application bundles for *Linux* i686 & x86_64 in the `release/target` folder
+-   [`bundle-macos.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/bundle-macos.sh) creates the application bundles for *macOS* in the `release/target` folder
+-   [`bundle-windows.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/bundle-windows.sh) creates the application bundles for *Windows* 32bit & 64bit in the `release/target` folder
 
 
 Sign application bundle for macOS
@@ -111,14 +111,14 @@ In order to make the application easily startable for your customers on *macOS*,
 
 After you've joined the *Apple Developer Program* you can register the application under a certain identifier - e.g. `com.mycompany.support.*`. Put this identifier into the application bundle:
 
--   Edit [`release/src/macos/Customer.app/Contents/Info.plist`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/src/macos/Customer.app/Contents/Info.plist) and enter your identifier into
+-   Edit [`release/src/macos/Customer.app/Contents/Info.plist`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/src/macos/Customer.app/Contents/Info.plist) and enter your identifier into
 
     ```xml
     <key>CFBundleIdentifier</key>
     <string>com.mycompany.support.customer</string>
     ```
 
--   Edit [`release/src/macos/Staff.app/Contents/Info.plist`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/src/macos/Staff.app/Contents/Info.plist) and enter your identifier into
+-   Edit [`release/src/macos/Staff.app/Contents/Info.plist`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/src/macos/Staff.app/Contents/Info.plist) and enter your identifier into
 
     ```xml
     <key>CFBundleIdentifier</key>
@@ -127,7 +127,7 @@ After you've joined the *Apple Developer Program* you can register the applicati
 
 You might also want change the values for `CFBundleName` and `CFBundleDisplayName` in the `Info.plist` files.
 
-Afterwards edit the `.env` in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/release) folder (or create a copy of `.env.example`) and place the name of your development certificate provided by *Apple* in the `APPLE_CODESIGN_KEY` variable, e.g.:
+Afterwards edit the `.env` in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.1.2/release) folder (or create a copy of [`.env.example`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/.env.example)) and place the name of your development certificate provided by *Apple* in the `APPLE_CODESIGN_KEY` variable, e.g.:
 
 ```bash
 APPLE_CODESIGN_KEY="Developer ID Application: John Smith (1234567890)"
@@ -135,7 +135,7 @@ APPLE_CODESIGN_KEY="Developer ID Application: John Smith (1234567890)"
 
 You can obtain the name of the certificate from the [*Keychain Access utility*](https://support.apple.com/guide/keychain-access/what-is-keychain-access-kyca1083/mac) (in **"Applications → Utilities"**).
 
-After preparing the application for release and launching [`bundle-macos.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/bundle-macos.sh) you can sign the *macOS* application bundles via [`codesign-macos.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/develop/release/codesign-macos.sh). The signed application bundles are stored into the `release/signed` folder.
+After preparing the application for release and launching [`bundle-macos.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/bundle-macos.sh) you can sign the *macOS* application bundles via [`codesign-macos.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/codesign-macos.sh). The signed application bundles are stored into the `release/signed` folder.
 
 **Notice:** Signing the application for *macOS* requires a *macOS* system. As far as we know you can't do code signing from other operating systems.
 
@@ -150,7 +150,7 @@ The notarization process is necessary for recent macOS version (starting with Bi
 
 Follow these steps in order to notarize your custom application build:
 
--   In the first step edit the `.env` in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/develop/release) folder (or create a copy of `.env.example`) and change the following variables:
+-   In the first step edit the `.env` in the [`release`](https://github.com/OpenIndex/RemoteSupportTool/tree/v1.1.2/release) folder (or create a copy of [`.env.example`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/.env.example)) and change the following variables:
 
     ```bash
     APPLE_DEVELOPER_MAIL="your-apple-id@yourcompany.com"
@@ -159,8 +159,8 @@ Follow these steps in order to notarize your custom application build:
 
     **Notice:** Apple requires the use of an application specific password - your global Apple-ID does not work. Therefore you need to login at <https://appleid.apple.com/> and create an application specific password for use as `APPLE_DEVELOPER_PASSWORD`.
 
--   In the second step start `notarize-macos-upload.sh` to upload your previously created signed application bundle in the `release/signed` folder. The script will automatically detect available application bundles and gives you a choice.
+-   In the second step start [`notarize-macos-upload.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/notarize-macos-upload.sh) to upload your previously created signed application bundle in the `release/signed` folder. The script will automatically detect available application bundles and gives you a choice.
 
--   After the upload has finished, you need to wait for some minutes until the uploaded application bundle was approved by Apple. You should receive an email at your `APPLE_DEVELOPER_MAIL` address. Alternatively you can execute `notarize-macos-verify.sh` to check the current state of verification.
+-   After the upload has finished, you need to wait for some minutes until the uploaded application bundle was approved by Apple. You should receive an email at your `APPLE_DEVELOPER_MAIL` address. Alternatively you can execute [`notarize-macos-verify.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/notarize-macos-verify.sh) to check the current state of verification.
 
--   If the application bundle was approved by Apple, you can finally execute `notarize-macos-finish.sh`. Once again this script lets you choose, which signed application bundle within `release/signed` is ready for finalization. The script will create the finally notarized application bundle for release within the `release/notarized` folder.
+-   If the application bundle was approved by Apple, you can finally execute [`notarize-macos-finish.sh`](https://github.com/OpenIndex/RemoteSupportTool/blob/v1.1.2/release/notarize-macos-finish.sh). Once again this script lets you choose, which signed application bundle within `release/signed` is ready for finalization. The script will create the finally notarized application bundle for release within the `release/notarized` folder.
